@@ -51,15 +51,14 @@ export default function HeroSection() {
               </div>
 
               <h1 className="font-serif font-semibold text-[clamp(2.7rem,5vw,4.8rem)] leading-[1.04] tracking-[-0.045em] text-white lg:text-[#172b3a]">
-                Spaces that inspire.
+                Building with purpose.
                 <span className="mt-2 block font-normal italic text-[#bd9143]">
-                  Structures that last.
+                  Creating structures that last.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-[420px] text-sm leading-7 text-white lg:text-[#53616a] sm:text-base">
-                From thoughtful designs to exceptional construction, we bring
-                your vision to life with quality, precision and lasting value.
+                Makyn Construction Company Limited delivers professional building construction, residential and commercial projects, renovations and finishing services across Kenya, with a commitment to quality workmanship and lasting value.
               </p>
 
               {/* Buttons remain side by side, including on mobile */}

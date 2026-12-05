@@ -92,16 +92,20 @@ export default function IntroSection() {
             <div className="my-6 h-px w-16 bg-[#bd9143]" />
 
             <div className="max-w-lg space-y-3 text-sm leading-7 text-[#172b3a]/70 sm:text-[15px]">
-              <p>
-                At Makyn Construction Company Limited, every project begins
-                with understanding your vision and earning your trust.
-              </p>
+              
+<p>
+  Makyn Construction Company Limited is a construction company in
+  Kenya committed to delivering quality building projects and
+  dependable construction solutions.
+</p>
 
-              <p>
-                From construction and renovations to finishing works, we bring
-                together careful planning, dependable workmanship, and
-                attention to the details that make a lasting difference.
-              </p>
+<p>
+  From residential and commercial building construction to
+  renovations, masonry, carpentry, roofing and finishing works, we
+  combine careful planning, skilled workmanship and attention to
+  detail to bring our clients' projects to life.
+</p>
+
             </div>
 
             <a
