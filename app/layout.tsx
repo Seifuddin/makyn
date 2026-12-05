@@ -16,15 +16,42 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://www.makynconstruction.co.ke";
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "@id": `${siteUrl}/#business`,
+  name: "Makyn Construction Company Limited",
+  url: siteUrl,
+  description:
+    "Makyn Construction Company Limited is a construction company in Kenya providing building construction, renovations, masonry, carpentry, roofing, ceiling installation, painting and finishing services.",
+  image: `${siteUrl}/images/projects/arcit.jpeg`,
+  areaServed: {
+    "@type": "Country",
+    name: "Kenya",
+  },
+  knowsAbout: [
+    "Building construction",
+    "Residential construction",
+    "Commercial construction",
+    "Renovations and remodelling",
+    "Masonry and carpentry",
+    "Roofing and ceiling installation",
+    "Painting and finishing",
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://makynconstruction.co.ke"),
+  metadataBase: new URL(siteUrl),
 
   alternates: {
-  canonical: "/",
-},
+    canonical: "/",
+  },
 
   title: {
-    default: "Makyn Construction Company Limited | Building Contractors in Kenya",
+    default:
+      "Makyn Construction Company Limited | Building Contractors in Kenya",
     template: "%s | Makyn Construction",
   },
 
@@ -61,7 +88,7 @@ export const metadata: Metadata = {
       "Makyn Construction Company Limited | Your Trusted Construction Partner",
     description:
       "Building with purpose, quality and commitment. Discover professional construction, renovation and finishing services from Makyn Construction Company Limited in Kenya.",
-    url: "https://makynconstruction.co.ke",
+    url: siteUrl,
     siteName: "Makyn Construction Company Limited",
     locale: "en_KE",
     type: "website",
@@ -112,6 +139,15 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
+
       <body className="min-h-full">
         <Header />
         {children}
