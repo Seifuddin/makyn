@@ -19,6 +19,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://makynconstruction.co.ke"),
 
+  alternates: {
+  canonical: "/",
+},
+
   title: {
     default: "Makyn Construction Company Limited | Building Contractors in Kenya",
     template: "%s | Makyn Construction",
