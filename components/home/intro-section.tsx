@@ -1,6 +1,5 @@
 
 import Image from "next/image";
-import ArrowIcon from "@/components/ui/arrow-icon";
 
 const strengths = [
   {
@@ -25,127 +24,117 @@ export default function IntroSection() {
     <section
       id="about"
       aria-labelledby="intro-heading"
-      className="relative overflow-hidden bg-[#f7f5f0] px-5 py-20 text-[#172b3a] sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      className="bg-[#f7f6f2] px-5 py-12 text-[#172b3a] sm:px-8 sm:py-14 lg:px-12 lg:py-[4.5rem]"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section introduction */}
-        <div className="mb-10 flex items-center gap-4 sm:mb-14">
-          <span className="hidden font-serif text-3xl leading-none text-[#bd9143] sm:text-4xl">
-            01
-          </span>
 
-          <span className="hidden h-px w-10 bg-[#bd9143]" />
-
-          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-[#172b3a]/65">
+        {/* Section heading */}
+        <div className="mb-7 flex items-center gap-3">
+          <span className="h-px w-8 bg-[#c99a45]" />
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#a47d37]">
             Who we are
           </p>
+          <span className="text-[10px] font-medium tracking-widest text-[#172b3a]/35">
+            / 01
+          </span>
         </div>
 
-        {/* Main content */}
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* Architectural image */}
-          <div className="relative min-w-0">
-            <div className="relative aspect-[5/4] overflow-hidden bg-[#e8e3d9] sm:aspect-[4/3]">
+        {/* Main composition */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-14">
+
+          {/* Image */}
+          <div className="relative">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e3d9]">
               <Image
-                src="/images/imageconstruction.jpeg"
+                src="/images/blog/prtner.jpg"
                 alt="Construction project by Makyn Construction Company Limited"
                 fill
-                priority={false}
-                sizes="(max-width: 1023px) 100vw, 52vw"
-                className="object-cover transition-transform duration-700 hover:scale-[1.025]"
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 hover:scale-[1.035]"
               />
             </div>
 
-            {/* Gold architectural detail */}
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-3 -right-3 h-20 w-20 border-b-2 border-r-2 border-[#bd9143] sm:-bottom-4 sm:-right-4 sm:h-28 sm:w-28"
-            />
-
-            {/* Image label */}
-            <div className="absolute bottom-0 left-0 max-w-[85%] bg-[#172b3a] px-4 py-3 text-[#f7f5f0] sm:px-6 sm:py-4">
-              <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#d5b16b]">
-                Makyn Construction
+            {/* Image identification */}
+            <div className="absolute bottom-0 left-0 bg-[#172b3a] px-4 py-3 sm:px-5">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#dfba77]">
+                MAKYN CONSTRUCTION
               </p>
-              <p className="mt-1 font-serif text-base sm:text-lg">
+              <p className="mt-1 font-serif text-sm text-white">
                 Built with purpose.
               </p>
             </div>
+
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 -right-2 -z-0 h-14 w-14 border-b border-r border-[#c99a45]"
+            />
           </div>
 
           {/* Company story */}
-          <div className="relative z-10 min-w-0 lg:py-3">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a47d37]">
+          <div className="relative">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#a47d37]">
               Your trusted construction partner
             </p>
 
             <h2
               id="intro-heading"
-              className="max-w-xl font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-[2.8rem]"
+              className="max-w-xl font-serif text-[2.15rem] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-4xl lg:text-[2.85rem]"
             >
               We build more than structures.
-              <span className="mt-1 block font-normal italic text-[#a47d37]">
+              <span className="mt-1 block font-normal italic text-[#b4873d]">
                 We build confidence.
               </span>
             </h2>
 
-            <div className="my-6 h-px w-16 bg-[#bd9143]" />
+            <div className="my-5 h-px w-12 bg-[#c99a45]" />
 
-            <div className="max-w-lg space-y-3 text-sm leading-7 text-[#172b3a]/70 sm:text-[15px]">
-              
-<p>
-  Makyn Construction Company Limited is a construction company in
-  Kenya committed to delivering quality building projects and
-  dependable construction solutions.
-</p>
+            <div className="max-w-xl space-y-3 text-[13px] leading-[1.8] text-[#172b3a]/70 sm:text-sm">
+              <p>
+                Makyn Construction Company Limited is a construction
+                company in Kenya committed to delivering quality
+                building projects and dependable construction solutions.
+              </p>
 
-<p>
-  From residential and commercial building construction to
-  renovations, masonry, carpentry, roofing and finishing works, we
-  combine careful planning, skilled workmanship and attention to
-  detail to bring our clients' projects to life.
-</p>
-
+              <p>
+                From residential and commercial building construction
+                to renovations, masonry, carpentry, roofing and finishing
+                works, we combine careful planning, skilled workmanship
+                and attention to detail to bring our clients' projects
+                to life.
+              </p>
             </div>
-
-            <a
-              href="/services"
-              className="group mt-7 inline-flex items-center gap-4 border-b border-[#bd9143] pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#172b3a] transition-colors hover:text-[#a47d37]"
-            >
-              Explore our expertise
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                <ArrowIcon />
-              </span>
-            </a>
           </div>
         </div>
 
-        {/* Company values */}
-        <div className="hidden mt-16 grid border-t border-[#172b3a]/15 sm:mt-20 sm:grid-cols-3">
+        {/* Values strip */}
+        <div className="mt-9 grid grid-cols-3 border-y border-[#172b3a]/15">
           {strengths.map((strength, index) => (
             <div
               key={strength.number}
-              className={`flex items-start gap-4 py-5 sm:py-6 sm:pr-5 lg:pr-8 ${
+              className={`py-4 pr-2 sm:py-5 sm:pr-5 ${
                 index > 0
-                  ? "border-t border-[#172b3a]/15 sm:border-t-0 sm:border-l sm:pl-5 lg:pl-8"
+                  ? "border-l border-[#172b3a]/15 pl-3 sm:pl-6"
                   : ""
               }`}
             >
-              <span className="pt-0.5 text-[10px] font-semibold tracking-widest text-[#a47d37]">
-                {strength.number}
-              </span>
-
-              <div>
-                <h3 className="text-sm font-semibold text-[#172b3a]">
-                  {strength.title}
-                </h3>
-                <p className="mt-1 text-xs leading-5 text-[#172b3a]/60">
-                  {strength.description}
-                </p>
+              <div className="mb-2 flex items-center gap-2">
+                <span className="text-[9px] font-bold tracking-widest text-[#b4873d]">
+                  {strength.number}
+                </span>
+                <span className="h-px w-4 bg-[#c99a45]/60" />
               </div>
+
+              <h3 className="text-[11px] font-semibold sm:text-sm">
+                {strength.title}
+              </h3>
+
+              <p className="mt-1 text-[9px] leading-relaxed text-[#172b3a]/55 sm:text-xs">
+                {strength.description}
+              </p>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

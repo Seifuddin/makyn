@@ -2,21 +2,24 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-const reasons = [
+type Reason = {
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  icon: "building" | "calendar" | "people" | "settings";
+};
+
+const reasons: Reason[] = [
   {
     number: "01",
     title: "Built to Last",
     description:
       "We focus on lasting quality with precise workmanship and durable materials.",
     image: "/images/tolast.jpg",
-    imageAlt: "Construction hard hat at a building site",
-    icon: (
-      <>
-        <path d="M3 10.5 12 3l9 7.5" />
-        <path d="M5.5 9.5V21h13V9.5" />
-        <path d="M9 21v-7h6v7" />
-      </>
-    ),
+    alt: "Construction hard hat at a building site",
+    icon: "building",
   },
   {
     number: "02",
@@ -24,13 +27,8 @@ const reasons = [
     description:
       "From planning to completion, we keep your project on track.",
     image: "/images/process.webp",
-    imageAlt: "Architectural drawings and measuring tools",
-    icon: (
-      <>
-        <rect x="3.5" y="5" width="17" height="16" rx="1.5" />
-        <path d="M7.5 3v4M16.5 3v4M4 9.5h16M7.5 13h3M7.5 16.5h6" />
-      </>
-    ),
+    alt: "Architectural drawings and measuring tools",
+    icon: "calendar",
   },
   {
     number: "03",
@@ -38,14 +36,8 @@ const reasons = [
     description:
       "Your goals guide every decision, from the first meeting to the final details.",
     image: "/images/visionfirst.webp",
-    imageAlt: "Business partners shaking hands",
-    icon: (
-      <>
-        <circle cx="9" cy="8" r="3.5" />
-        <path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20" />
-        <path d="M15 4.8a3.5 3.5 0 0 1 0 6.7M18 13.5a5.5 5.5 0 0 1 3.5 5.1V20" />
-      </>
-    ),
+    alt: "Business partners shaking hands",
+    icon: "people",
   },
   {
     number: "04",
@@ -53,46 +45,81 @@ const reasons = [
     description:
       "From new builds to renovations, we tailor solutions to your needs.",
     image: "/images/solutionsfit.jpeg",
-    imageAlt: "Modern completed residential interior",
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="3" />
-        <path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 2Z" />
-      </>
-    ),
+    alt: "Modern completed residential interior",
+    icon: "settings",
   },
 ];
 
-function LineIcon({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-6 w-6"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
+function LineIcon({
+  type,
+  className = "",
+}: {
+  type: Reason["icon"];
+  className?: string;
+}) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true as const,
+  };
+
+  switch (type) {
+    case "building":
+      return (
+        <svg {...common}>
+          <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+          <path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+        </svg>
+      );
+
+    case "calendar":
+      return (
+        <svg {...common}>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2" />
+        </svg>
+      );
+
+    case "people":
+      return (
+        <svg {...common}>
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="10" cy="7" r="4" />
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      );
+
+    case "settings":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" />
+        </svg>
+      );
+  }
 }
 
 function ArrowRight() {
   return (
     <svg
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4"
       aria-hidden="true"
     >
-      <path d="M5 12h14M12 5l7 7-7 7" />
+      <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
@@ -102,137 +129,222 @@ export default function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-us-heading"
-      className="bg-[#f7f5f0] px-5 pb-34 text-[#172b3a]"
+      className="relative overflow-hidden bg-[#f7f5f0] px-5 pb-34 text-[#172b3a]"
     >
-      <div className="mx-auto max-w-7xl">
-
-        {/* Compact section heading */}
-        <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-[1400px]">
+        {/* Section introduction */}
+        <div className="mb-9 flex flex-col justify-between gap-5 md:mb-10 md:flex-row md:items-end">
           <div>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#bd9143]">
-                Why Choose Makyn
-              </span>
-            </div>
+            <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#a77b36]">
+              Why Choose Makyn
+            </span>
 
             <h2
               id="why-choose-us-heading"
               className="font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-[2.8rem]"
             >
-              Built on trust.
-              <span className="ml-2 italic font-normal text-[#bd9143]">
-                Defined by quality.
-              </span>
+              Built on trust. Defined by quality.
             </h2>
           </div>
 
           <p className="max-w-sm text-sm leading-6 text-[#172b3a]/65">
-            Good construction takes experience, skill and a team
-            committed to getting every detail right.
+            Good construction takes experience, skill and a team committed to
+            getting every detail right.
           </p>
         </div>
 
-        {/* Main content */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-
-          {/* Introduction image panel */}
-          <div className="group relative min-h-[370px] overflow-hidden bg-[#172b3a] md:min-h-[400px] lg:min-h-[420px]">
+        {/* Main composition */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.88fr_1.12fr]">
+          {/* Featured image */}
+          <div className="group relative min-h-[310px] overflow-hidden bg-[#172b3a] sm:min-h-[350px] lg:min-h-[390px]">
             <Image
               src="/images/Makynco/IMG-20261113-WA0069.jpg"
               alt="Modern building under construction"
               fill
               priority
               sizes="(max-width: 1023px) 100vw, 38vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/95 via-[#172b3a]/45 to-[#172b3a]/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/90 via-[#101f2b]/15 to-[#101f2b]/10" />
 
-            {/* Decorative frame */}
             <div className="absolute inset-4 border border-white/20" />
 
-            <div className="absolute left-8 top-8 flex items-center gap-2">
-              <span className="h-[2px] w-6 bg-[#d5b16b]" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/80">
+            <div className="absolute inset-x-8 top-8 flex items-center justify-between">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/80">
                 Our Promise
               </span>
+              <span className="h-px w-10 bg-[#dfba77]" />
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 p-8">
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d5b16b]">
+            <div className="absolute inset-x-8 bottom-8">
+              <span className="mb-3 block text-[10px] uppercase tracking-[0.2em] text-[#dfba77]">
                 Your trusted construction partner
-              </p>
+              </span>
 
-              <h3 className="max-w-sm font-serif text-lg font-medium leading-tight text-white">
-                We build more than structures.
-                <span className="block italic text-[#d5b16b]">
-                  We build confidence.
-                </span>
+              <h3 className="max-w-sm font-serif text-2xl leading-tight font-medium tracking-[-0.025em] text-white sm:text-3xl">
+                We build more than structures. We build confidence.
               </h3>
-
-              
             </div>
           </div>
 
-          {/* Four benefit cards */}
-          <div className="grid grid-cols-1 gap-3 mt-14 md:mt-0 m:grid-cols-2">
-            {reasons.map((reason) => (
-              <article
-                key={reason.number}
-                className="group relative flex h-[120px] min-h-[100px] overflow-hidden shadow-lg border-b border-[#172b3a]/10 bgwhite transition-all duration-300 hover:-translate-y-0.5 hover:border-[#bd9143]/60 hover:shadow-[0_10px_25px_rgba(23,43,58,0.07)]"
-              >
-                {/* Small image section */}
-                <div className="hidden relative w-[88px] shrink-0 overflow-hidden sm:w-[95px]">
-                  <Image
-                    src={reason.image}
-                    alt={reason.imageAlt}
-                    fill
-                    sizes="95px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+          {/* Four individual benefit cards */}
+          <div className="mt-0 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-0">
+            {/* Card 01 — dark architectural feature */}
+            <article className="group relative flex min-h-[148px] flex-col justify-between overflow-hidden bg-[#172b3a] p-5 text-white transition-colors duration-300 hover:bg-[#203b4d]">
+              <div className="flex items-start justify-between">
+                <div className="flex h-9 w-9 items-center justify-center border border-white/20 text-[#dfba77]">
+                  <LineIcon type="building" />
+                </div>
+                <span className="font-serif text-2xl font-light text-white/25">
+                  01
+                </span>
+              </div>
 
-                  <div className="absolute inset-0 bg-[#172b3a]/15 transition-colors group-hover:bg-[#172b3a]/0" />
+              <div className="mt-5">
+                <h3 className="font-serif text-sm font-semibold leading-snug sm:text-[15px]">
+                  Built to Last
+                </h3>
+                <p className="mt-1.5 max-w-[260px] text-[13px] leading-[1.55] text-white/65">
+                  We focus on lasting quality with precise workmanship and
+                  durable materials.
+                </p>
+              </div>
 
-                  <span className="absolute bottom-2 left-2 text-[9px] font-semibold tracking-widest text-white">
-                    {reason.number}
-                  </span>
+              <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#dfba77] transition-all duration-500 group-hover:w-full" />
+
+              <div className="hidden relative w-[88px] shrink-0 overflow-hidden sm:w-[95px]">
+                <Image
+                  src="/images/tolast.jpg"
+                  alt="Construction hard hat at a building site"
+                  fill
+                  className="object-cover"
+                  sizes="95px"
+                />
+              </div>
+            </article>
+
+            {/* Card 02 — clean editorial layout */}
+            <article className="group relative flex min-h-[148px] flex-col justify-between overflow-hidden border border-[#172b3a]/10 bg-white p-5 transition-all duration-300 hover:border-[#c99a45]/60">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#a77b36]">
+                  The Method
+                </span>
+                <span className="font-serif text-2xl font-light text-[#172b3a]/20">
+                  02
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-start gap-3">
+                <div className="mt-0.5 shrink-0 text-[#a77b36]">
+                  <LineIcon type="calendar" />
                 </div>
 
-                {/* Card content */}
-                <div className="flex min-w-0 flex-1 flex-col justify-center p-2">
-                  <div className="mb-1 flex items-center justify-between">
-                    <span className="text-[#bd9143]">
-                      <LineIcon>{reason.icon}</LineIcon>
-                    </span>
-
-                    <span className="text-[9px] font-medium tracking-widest text-[#172b3a]/30">
-                      {reason.number}
-                    </span>
-                  </div>
-
-                  <h3 className="text-sm font-serif font-semibold leading-snug text-[#172b3a] sm:text-[15px]">
-                    {reason.title}
+                <div>
+                  <h3 className="font-serif text-sm font-semibold leading-snug text-[#172b3a] sm:text-[15px]">
+                    A Clear Process
                   </h3>
-
                   <p className="mt-1.5 text-[13px] leading-[1.55] text-[#172b3a]/65">
-                    {reason.description}
+                    From planning to completion, we keep your project on track.
                   </p>
-
-                  <div className="mt-2 h-[2px] w-6 bg-[#bd9143] transition-all duration-300 group-hover:w-12" />
                 </div>
-              </article>
-            ))}
+              </div>
+
+              <div className="mt-4 h-px w-full bg-[#172b3a]/10 transition-colors group-hover:bg-[#c99a45]" />
+
+              <div className="hidden relative w-[88px] shrink-0 overflow-hidden sm:w-[95px]">
+                <Image
+                  src="/images/process.webp"
+                  alt="Architectural drawings and measuring tools"
+                  fill
+                  className="object-cover"
+                  sizes="95px"
+                />
+              </div>
+            </article>
+
+            {/* Card 03 — large editorial number */}
+            <article className="group relative flex min-h-[148px] flex-col justify-between overflow-hidden border border-[#172b3a]/10 bg-[#eeeae1] p-5 transition-colors duration-300 hover:bg-[#e9e2d5]">
+              <div className="flex items-center justify-between">
+                <div className="text-[#a77b36]">
+                  <LineIcon type="people" />
+                </div>
+                <span className="font-serif text-3xl font-light tracking-[-0.06em] text-[#172b3a]/20">
+                  03
+                </span>
+              </div>
+
+              <div className="mt-4">
+                <h3 className="font-serif text-sm font-semibold leading-snug text-[#172b3a] sm:text-[15px]">
+                  Your Vision First
+                </h3>
+                <p className="mt-1.5 max-w-[280px] text-[13px] leading-[1.55] text-[#172b3a]/65">
+                  Your goals guide every decision, from the first meeting to
+                  the final details.
+                </p>
+              </div>
+
+              <div className="absolute bottom-0 right-0 h-12 w-12 border-b border-r border-[#c99a45]/50 transition-all duration-300 group-hover:h-16 group-hover:w-16" />
+
+              <div className="hidden relative w-[88px] shrink-0 overflow-hidden sm:w-[95px]">
+                <Image
+                  src="/images/visionfirst.webp"
+                  alt="Business partners shaking hands"
+                  fill
+                  className="object-cover"
+                  sizes="95px"
+                />
+              </div>
+            </article>
+
+            {/* Card 04 — structured service layout */}
+            <article className="group relative flex min-h-[148px] flex-col justify-between overflow-hidden border border-[#172b3a]/10 bg-white p-5 transition-all duration-300 hover:border-[#c99a45]/60">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#a77b36]">
+                  Our Expertise
+                </span>
+                <span className="font-serif text-2xl font-light text-[#172b3a]/20">
+                  04
+                </span>
+              </div>
+
+              <div className="mt-4">
+                <div className="mb-2 text-[#a77b36]">
+                  <LineIcon type="settings" />
+                </div>
+
+                <h3 className="font-serif text-sm font-semibold leading-snug text-[#172b3a] sm:text-[15px]">
+                  Solutions That Fit
+                </h3>
+                <p className="mt-1.5 text-[13px] leading-[1.55] text-[#172b3a]/65">
+                  From new builds to renovations, we tailor solutions to your
+                  needs.
+                </p>
+              </div>
+
+              <div className="mt-3 flex items-center justify-end text-[#a77b36] transition-transform duration-300 group-hover:translate-x-1">
+                <ArrowRight />
+              </div>
+
+              <div className="hidden relative w-[88px] shrink-0 overflow-hidden sm:w-[95px]">
+                <Image
+                  src="/images/solutionsfit.jpeg"
+                  alt="Modern completed residential interior"
+                  fill
+                  className="object-cover"
+                  sizes="95px"
+                />
+              </div>
+            </article>
           </div>
         </div>
 
-        {/* Bottom signature */}
+        {/* Original signature element — intentionally remains hidden */}
         <div className="hidden mt-5 flex items-center gap-3">
-          <span className="h-[2px] w-8 bg-[#bd9143]" />
-          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/45">
-            MAKYN CONSTRUCTION COMPANY LIMITED
-          </p>
-          <span className="h-px flex-1 bg-[#172b3a]/10" />
+          <span className="h-px w-10 bg-[#c99a45]" />
+          <span className="text-xs uppercase tracking-[0.2em] text-[#172b3a]/50">
+            Makyn Construction Company Limited
+          </span>
         </div>
       </div>
     </section>

@@ -30,12 +30,11 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden bg-[#f7f5f0] px-6 py-16 text-[#172b3a] sm:px-10 lg:px-16 lg:py-20"
+      className="overflow-hidden bg-[#f7f5f0] px-6 py-12 text-[#172b3a] sm:px-10 lg:px-16 lg:py-14"
     >
       <div className="mx-auto max-w-7xl">
-
-        {/* Section heading */}
-        <div className="mb-12 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
+        {/* Heading */}
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-9 bg-[#bd9143]" />
@@ -63,76 +62,73 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        {/* Testimonial cards */}
-        <div className="grid gap-5 md:grid-cols-3">
-          {testimonials.map((testimonial) => (
-            
-<article
-  key={testimonial.number}
-  className="group relative flex min-h-[245px] flex-col justify-between overflow-hidden border border-[#172b3a]/10 bg-white/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[#bd9143]/50 hover:bg-white hover:shadow-[0_18px_45px_rgba(23,43,58,0.07)] sm:p-6"
->
-  {/* Card top */}
-  <div>
-    <div className="mb-4 flex items-center justify-between">
-      <span className="text-[10px] font-semibold tracking-[0.22em] text-[#a77c35]">
-        TESTIMONIAL / {testimonial.number}
-      </span>
+        {/* Compact testimonial composition */}
+        <div className="grid border-y border-[#172b3a]/15 lg:grid-cols-[1.12fr_0.88fr]">
+          {/* Featured testimonial */}
+          <article className="relative flex flex-col justify-between py-6 pr-0 lg:min-h-[190px] lg:pr-12">
+            <div className="flex items-center gap-3">
+              <span className="text-[10px] font-semibold tabular-nums text-[#a77c35]">
+                01
+              </span>
+              <span className="h-px w-8 bg-[#bd9143]" />
+              <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[#172b3a]/45">
+                Residential Construction
+              </span>
+            </div>
 
-      <span
-        aria-hidden="true"
-        className="font-serif text-5xl leading-[0.7] text-[#bd9143]/50 transition-colors duration-500 group-hover:text-[#bd9143]"
-      >
-        “
-      </span>
-    </div>
+            <blockquote className="my-5 max-w-[650px] font-serif text-lg leading-[1.5] tracking-[-0.025em] text-[#172b3a] sm:text-xl lg:text-[22px]">
+              “{testimonials[0].quote}”
+            </blockquote>
 
-    <blockquote className="font-serif text-base leading-[1.6] tracking-[-0.015em] text-[#172b3a]/85 sm:text-lg">
-      {testimonial.quote}
-      <span className="text-[#b28743]"> ”</span>
-    </blockquote>
-  </div>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-5 bg-[#bd9143]" />
+              <span className="text-xs font-semibold">
+                {testimonials[0].name}
+              </span>
+            </div>
+          </article>
 
-  {/* Client information */}
-  <div className="mt-6 border-t border-[#172b3a]/10 pt-4">
-    <div className="flex items-center gap-3">
-      <span className="h-8 w-[3px] bg-[#bd9143] transition-all duration-500 group-hover:h-10" />
+          {/* Supporting testimonials */}
+          <div className="grid border-t border-[#172b3a]/15 lg:border-l lg:border-t-0">
+            {testimonials.slice(1).map((testimonial) => (
+              <article
+                key={testimonial.number}
+                className="grid grid-cols-[34px_1fr] gap-3 py-5 first:border-b first:border-[#172b3a]/15 lg:px-7"
+              >
+                <span className="pt-0.5 text-[10px] font-semibold tabular-nums text-[#a77c35]">
+                  {testimonial.number}
+                </span>
 
-      <div>
-        <p className="font-serif text-sm font-semibold text-[#172b3a]">
-          {testimonial.name}
-        </p>
+                <div>
+                  <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#172b3a]/45">
+                    {testimonial.project}
+                  </p>
 
-        <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#172b3a]/50">
-          {testimonial.project}
-        </p>
-      </div>
-    </div>
-  </div>
+                  <blockquote className="max-w-md font-serif text-sm leading-[1.6] text-[#172b3a]/85 sm:text-[15px]">
+                    “{testimonial.quote}”
+                  </blockquote>
 
-  {/* Decorative number */}
-  <span
-    aria-hidden="true"
-    className="pointer-events-none absolute -bottom-6 -right-2 font-serif text-[90px] leading-none text-[#172b3a]/[0.025] transition-colors duration-500 group-hover:text-[#bd9143]/[0.07]"
-  >
-    {testimonial.number}
-  </span>
-</article>
-
-          ))}
+                  <p className="mt-3 text-xs font-semibold text-[#172b3a]">
+                    {testimonial.name}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         {/* Closing detail */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-[#172b3a]/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-serif text-lg italic text-[#172b3a]/75">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="font-serif text-base italic text-[#172b3a]/70">
             Every project deserves exceptional care.
           </p>
 
           <Link
             href="/contact"
-            className="group inline-flex w-fit items-center gap-3 text-xs font-semibold text-[#98702f] transition-colors hover:text-[#172b3a]"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-[#98702f] transition-colors hover:text-[#172b3a]"
           >
             Let's discuss your project
-            <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
               ↗
             </span>
           </Link>

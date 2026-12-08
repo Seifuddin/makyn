@@ -4,95 +4,113 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#f7f5f0]">
-      <div className="relative mx-auto min-h-[560px] max-w-[1600px] lg:min-h-[590px]">
-        {/* Architectural image */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[59%]">
-          <Image
-            src="/images/hero.jpg"
-            alt="Makyn Construction building project"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 59vw"
-            className="object-cover object-center"
-          />
+    <section className="relative isolate overflow-hidden bg-[#f7f6f2] text-[#172b3a]">
 
-          {/* Image overlay — subtle, preserving the photograph */}
-          <div className="absolute inset-0 bg-[#101f2b]/35" />
-
-          {/* Soft transition along the left edge */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#101f2b]/55 via-[#101f2b]/15 to-transparent lg:from-[#101f2b]/35 lg:via-transparent" />
-
-          <div className="absolute bottom-8 right-8 z-10 hidden items-center gap-3 text-white/90 sm:flex">
-            <span className="h-px w-10 bg-[#dfba77]" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.25em]">
-              Built with purpose
-            </span>
-          </div>
-        </div>
-
-        {/* Original angled image edge */}
-        <div
-          className="absolute inset-y-0 right-0 z-[1] hidden w-[59%] bg-[#f7f5f0] lg:block"
-          style={{
-            clipPath: "polygon(0 0, 13% 0, 0 100%)",
-          }}
+      {/* Architectural photograph */}
+      <div
+        className="
+          absolute inset-0 lg:left-[41%]
+          lg:[clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]
+        "
+      >
+        <Image
+          src="/images/planning.jpg"
+          alt="Makyn Construction building project"
+          fill
+          priority
+          sizes="(max-width: 1023px) 100vw, 59vw"
+          className="object-cover object-center"
         />
 
-        {/* Content */}
-        <div className="relative z-10 flex min-h-[560px] items-center lg:min-h-[590px]">
-          <div className="w-full px-6 py-16 sm:px-10 lg:w-[48%] lg:px-16 lg:py-20">
-            <div className="max-w-[510px]">
-              <div className="mb-6 flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-[#c99a45]" />
-                <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#a8792e]">
-                  MAKYN CONSTRUCTION COMPANY
-                </p>
-              </div>
+        {/* Mobile image contrast */}
+        <div className="absolute inset-0 bg-[#101f2b]/65 lg:bg-[#101f2b]/20" />
 
-              <h1 className="font-serif font-semibold text-[clamp(2.7rem,5vw,4.8rem)] leading-[1.04] tracking-[-0.045em] text-white lg:text-[#172b3a]">
-                Building with purpose.
-                <span className="mt-2 block font-normal italic text-[#bd9143]">
-                  Creating structures that last.
-                </span>
-              </h1>
+        {/* Desktop image depth */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-[#101f2b]/30 via-transparent to-[#101f2b]/10 lg:block" />
 
-              <p className="mt-7 max-w-[420px] text-sm leading-7 text-white lg:text-[#53616a] sm:text-base">
-                Makyn Construction Company Limited delivers professional building construction, residential and commercial projects, renovations and finishing services across Kenya, with a commitment to quality workmanship and lasting value.
-              </p>
-
-              {/* Buttons remain side by side, including on mobile */}
-              <div className="mt-9 flex flex-row items-center gap-3 sm:gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[#c99a45] px-3 text-[11px] font-semibold text-[#172b3a] transition-colors duration-300 hover:bg-[#dfba77] sm:flex-none sm:px-6 sm:text-xs"
-                >
-                  Start a Project
-                  <span aria-hidden="true">↗</span>
-                </Link>
-
-                <Link
-                  href="/projects"
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap border border-[#172b3a]/30 bg-[#f7f5f0]/90 px-3 text-[11px] font-semibold text-[#172b3a] transition-all duration-300 hover:border-[#c99a45] hover:bg-white sm:flex-none sm:px-6 sm:text-xs"
-                >
-                  Explore Projects
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-
-              <div className="mt-12 flex items-center gap-4">
-                <span className="h-px w-12 bg-[#c99a45]" />
-                <span className="text-[10px] uppercase tracking-[0.2em] text-white lg:text-[#778087]">
-                  Building with purpose. Delivering with excellence.
-                </span>
-              </div>
-            </div>
-          </div>
+        {/* Photograph signature */}
+        <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-white sm:flex">
+          <span className="h-px w-8 bg-[#dfba77]" />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.25em]">
+            Built with purpose
+          </span>
         </div>
-
-        {/* Gold architectural detail */}
-        <div className="absolute bottom-0 left-0 z-20 h-[3px] w-28 bg-[#c99a45]" />
       </div>
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto flex min-h-[510px] max-w-[1600px] items-center px-5 py-12 sm:px-10 lg:min-h-[490px] lg:px-16 lg:py-14">
+
+        <div className="w-full max-w-[570px]">
+
+          {/* Brand identification */}
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-[#c99a45]" />
+            <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#dfba77] lg:text-[#a47d37]">
+              MAKYN CONSTRUCTION COMPANY
+            </span>
+          </div>
+
+          {/* Main headline */}
+          <h1 className="max-w-[540px] font-serif text-[clamp(2.65rem,5.5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white lg:text-[#172b3a]">
+            Building with purpose.
+            <span className="mt-2 block font-normal italic text-[#dfba77] lg:text-[#b4873d]">
+              Creating structures that last.
+            </span>
+          </h1>
+
+          {/* Description */}
+          <p className="mt-5 max-w-[440px] text-[13px] leading-[1.85] text-white/80 sm:text-sm lg:text-[#53616a]">
+            Makyn Construction Company Limited delivers professional
+            building construction, residential and commercial projects,
+            renovations and finishing services across Kenya, with a
+            commitment to quality workmanship and lasting value.
+          </p>
+
+          {/* Actions */}
+          <div className="mt-7 flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="
+                inline-flex min-h-11 items-center justify-center gap-3
+                bg-[#c99a45] px-5 text-[11px] font-bold text-[#172b3a]
+                transition-all duration-300 hover:bg-[#dfba77]
+                sm:px-6
+              "
+            >
+              Start a Project
+              <span aria-hidden="true">↗</span>
+            </Link>
+
+            <Link
+              href="/projects"
+              className="
+                inline-flex min-h-11 items-center justify-center gap-3
+                border border-white/70 px-5 text-[11px] font-semibold
+                text-white transition-all duration-300
+                hover:border-[#dfba77] hover:bg-white/10
+                lg:border-[#172b3a]/30 lg:text-[#172b3a]
+                lg:hover:bg-white/60 sm:px-6
+              "
+            >
+              Explore Projects
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
+          {/* Compact brand signature */}
+          <div className="mt-9 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#c99a45]" />
+            <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/70 lg:text-[#778087]">
+              Building with purpose. Delivering with excellence.
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Architectural gold accent */}
+      <div className="absolute bottom-0 left-0 z-20 h-[3px] w-20 bg-[#c99a45]" />
+
     </section>
   );
 }
