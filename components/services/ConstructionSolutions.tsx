@@ -110,7 +110,7 @@ export default function ConstructionSolutions() {
 
         <div className="relative aspect-[5/4] overflow-hidden bg-[#f7f5f0]">
           <Image
-            src="/images/services/ConstructionSolutions.jpg"
+            src="/images/herooo.jpeg"
             alt="Construction planning and building project"
             fill
             priority

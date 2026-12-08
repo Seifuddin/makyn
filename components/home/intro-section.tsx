@@ -46,7 +46,7 @@ export default function IntroSection() {
           <div className="relative">
             <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e3d9]">
               <Image
-                src="/images/blog/prtner.jpg"
+                src="/images/mjengo_worker_in_kenya.jpg.webp"
                 alt="Construction project by Makyn Construction Company Limited"
                 fill
                 sizes="(max-width: 1023px) 100vw, 50vw"

@@ -79,7 +79,7 @@ export default function BuildingConstruction() {
 
       <div className="relative aspect-[5/3] overflow-hidden sm:aspect-[4/3]">
         <Image
-          src="/images/services/buildingconstruction.webp"
+          src="/images/constrrr.jpeg"
           alt="Building construction project"
           fill
           priority

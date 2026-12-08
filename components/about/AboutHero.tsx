@@ -7,7 +7,7 @@ export default function AboutHero() {
     <section className="relative isolate w-full overflow-hidden bg-[#172b3a] text-[#f7f5f0]">
       {/* Background image */}
       <Image
-        src="/images/imageconstruction.jpeg"
+        src="/images/herro.jpeg"
         alt="Contemporary construction and architectural design"
         fill
         priority

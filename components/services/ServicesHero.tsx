@@ -14,7 +14,7 @@ export default function ServicesHero() {
     <section className="relative isolate w-full overflow-hidden bg-[#172b3a] text-[#f7f5f0]">
       {/* Full-width background image */}
       <Image
-        src="/images/imageconstruction.jpeg"
+        src="/images/herro.jpeg"
         alt="Makyn construction and building development"
         fill
         priority

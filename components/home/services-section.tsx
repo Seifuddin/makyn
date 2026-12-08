@@ -8,12 +8,12 @@ import ArrowIcon from "@/components/ui/arrow-icon";
 import { services } from "@/components/data/home-data";
 
 const serviceImages: Record<string, string> = {
-  "Building Construction": "/images/services/bconst.avif",
+  "Building Construction": "/images/constrrr.jpeg",
   "Renovations & Remodelling": "/images/services/renovations.jpg",
-  "Masonry & Carpentry": "/images/services/masnry.jpg",
+  "Masonry & Carpentry": "/images/mawe.jpeg",
   "Roofing & Ceilings": "/images/services/rufing.jpeg",
   "Painting & Finishing": "/images/services/paint.jpg",
-  "Construction Solutions": "/images/services/sols.jpg",
+  "Construction Solutions": "/images/herooo.jpeg",
 };
 
 export default function ServicesSection() {

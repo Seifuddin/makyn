@@ -14,7 +14,7 @@ export default function OurStory() {
           <div className="relative pb-12 pr-7 sm:pr-12">
             <div className="relative aspect-[4/5] overflow-hidden bg-[#E7E2D8]">
               <Image
-                src="/images/services/masonry.jpg"
+                src="/images/heroabt.jpg"
                 alt="Construction craftsmanship and masonry work"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

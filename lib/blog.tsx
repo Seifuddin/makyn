@@ -25,7 +25,7 @@ export const blogArticles: BlogArticle[] = [
   category: "Construction Knowledge",
   description:
     "Building a home is a major investment. Discover ten common construction mistakes that can lead to unnecessary expenses, delays and structural problems, and learn how to avoid them.",
-  image: "/images/blog/mstk.webp",
+  image: "/images/blog/collaps.jpeg",
   author: "Makyn Construction",
   date: "November 1, 2026",
   readTime: "9 min read",

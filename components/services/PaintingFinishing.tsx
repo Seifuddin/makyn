@@ -99,7 +99,7 @@ export default function PaintingFinishing() {
 
             <div className="relative aspect-[5/4] overflow-hidden bg-[#e7e2d8]">
               <Image
-                src="/images/services/painting.jpg"
+                src="/images/services/paint.jpg"
                 alt="Painting and finishing work on an interior wall"
                 fill
                 priority

@@ -14,7 +14,7 @@ export default function HeroSection() {
         "
       >
         <Image
-          src="/images/planning.jpg"
+          src="/images/herro.jpeg"
           alt="Makyn Construction building project"
           fill
           priority

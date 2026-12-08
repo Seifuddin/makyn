@@ -8,7 +8,7 @@ export default function BlogHero() {
 
       {/* Background Image */}
       <Image
-        src="/images/imageconstruction.jpeg"
+        src="/images/herro.jpeg"
         alt="Modern building construction"
         fill
         priority

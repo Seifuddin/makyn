@@ -103,7 +103,7 @@ export default function MasonryCarpentry() {
 
       <div className="relative aspect-[5/4] overflow-hidden bg-white/5">
         <Image
-          src="/images/services/masonry.jpg"
+          src="/images/mawe.jpeg"
           alt="Masonry workmanship on a building project"
           fill
           priority

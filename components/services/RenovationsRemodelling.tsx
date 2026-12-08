@@ -104,7 +104,7 @@ export default function RenovationsRemodelling() {
 
             <div className="relative aspect-[5/4] overflow-hidden bg-[#e7e2d8]">
               <Image
-                src="/images/services/renovations.webp"
+                src="/images/services/renovations.jpg"
                 alt="Interior renovation and remodelling"
                 fill
                 priority
