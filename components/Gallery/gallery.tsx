@@ -879,6 +879,7 @@ const galleryImages = [
   },
 ];
 
+
 export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<
     (typeof galleryImages)[number] | null
@@ -888,9 +889,7 @@ export default function Gallery() {
     if (!selectedImage) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedImage(null);
-      }
+      if (event.key === "Escape") setSelectedImage(null);
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -905,16 +904,16 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="bg-[#f7f5f0] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"
+      className="bg-[#f7f5f0] px-4 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Heading */}
-        <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="mb-7 flex flex-col justify-between gap-3 sm:mb-9 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#bd9143]">
+            <div className="mb-2 flex items-center gap-3">
+              <span className="h-px w-7 bg-[#bd9143]" />
+              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#bd9143]">
                 Our Gallery
               </span>
             </div>
@@ -927,93 +926,87 @@ export default function Gallery() {
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-6 text-[#172b3a]/65">
+          <p className="max-w-sm text-xs leading-5 text-[#172b3a]/65 sm:text-sm">
             Explore our construction work, completed spaces and the
             craftsmanship behind every project.
           </p>
         </div>
 
-        {/* Masonry gallery */}
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {galleryImages.map((item, index) => (
             <button
               key={item.src}
               type="button"
               onClick={() => setSelectedImage(item)}
               aria-label={`View ${item.title}`}
-              className="group mb-4 block w-full break-inside-avoid overflow-hidden bg-white text-left"
+              className="group relative block w-full overflow-hidden bg-white text-left outline-none focus-visible:ring-2 focus-visible:ring-[#bd9143] focus-visible:ring-offset-2"
             >
-              <div className="relative overflow-hidden bg-[#172b3a]/10">
+              {/* Image */}
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#172b3a]/10 sm:aspect-[5/4]">
                 <Image
                   src={item.src}
                   alt={item.title}
-                  width={900}
-                  height={1100}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.035]"
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
 
-                {/* Image overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                {/* Subtle overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/55 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
 
                 {/* Image number */}
-                <span className="absolute left-4 top-4 bg-[#172b3a]/80 px-3 py-1.5 text-[9px] font-semibold tracking-widest text-white">
+                <span className="absolute left-2.5 top-2.5 border border-white/30 bg-[#172b3a]/65 px-2 py-1 text-[8px] font-semibold tracking-widest text-white backdrop-blur-sm sm:left-3 sm:top-3">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 {/* View icon */}
-                <span className="absolute bottom-4 right-4 flex h-9 w-9 translate-y-3 items-center justify-center rounded-full bg-[#d5b16b] text-[#172b3a] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#d5b16b] text-[#172b3a] transition-all duration-300 group-hover:scale-110 sm:bottom-3 sm:right-3 sm:h-8 sm:w-8">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5"
                   >
                     <circle cx="11" cy="11" r="6.5" />
                     <path d="m16 16 4 4M11 8v6M8 11h6" />
                   </svg>
                 </span>
-              </div>
 
-              {/* Caption */}
-              <div className="hidden border-b border-x border-[#172b3a]/10 px-4 py-3">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#bd9143]">
+                {/* Image category */}
+                <span className="absolute bottom-3 left-3 hidden text-[9px] font-semibold uppercase tracking-[0.15em] text-white sm:block">
                   {item.category}
                 </span>
-
-                <h3 className="mt-1 text-sm font-semibold text-[#172b3a]">
-                  {item.title}
-                </h3>
               </div>
             </button>
           ))}
         </div>
 
-        {/* Bottom signature */}
+        {/* Bottom Signature */}
         <div className="mt-7 flex items-center gap-3">
-          <span className="h-[2px] w-8 bg-[#bd9143]" />
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/45">
+          <span className="h-[2px] w-7 bg-[#bd9143]" />
+          <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/45 sm:text-[9px]">
             MAKYN CONSTRUCTION COMPANY LIMITED
           </span>
           <span className="h-px flex-1 bg-[#172b3a]/10" />
         </div>
       </div>
 
-      {/* Image preview */}
+      {/* Full-screen Image Preview */}
       {selectedImage && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selectedImage.title}
           onClick={() => setSelectedImage(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101f2b]/95 p-4 sm:p-8"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101f2b]/95 p-3 sm:p-8"
         >
           <button
             type="button"
             onClick={() => setSelectedImage(null)}
             aria-label="Close image preview"
-            className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-2xl text-white transition-colors hover:bg-white hover:text-[#172b3a]"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-2xl text-white transition-colors hover:bg-white hover:text-[#172b3a]"
           >
             &times;
           </button>
@@ -1033,13 +1026,15 @@ export default function Gallery() {
             </div>
 
             <div className="mt-4 text-center">
-              <p className="hidden text-[10px] font-semibold uppercase tracking-widest text-[#d5b16b]">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-[#d5b16b]">
                 {selectedImage.category}
               </p>
-              <h3 className="hidden mt-1 text-lg font-semibold text-white">
+
+              <h3 className="mt-1 text-lg font-semibold text-white">
                 {selectedImage.title}
               </h3>
-              <p className="hidden mt-1 text-sm text-white/60">
+
+              <p className="mt-1 text-sm text-white/60">
                 {selectedImage.description}
               </p>
             </div>
@@ -1049,3 +1044,4 @@ export default function Gallery() {
     </section>
   );
 }
+
