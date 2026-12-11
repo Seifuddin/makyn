@@ -104,7 +104,7 @@ export default function RoofingCeilings() {
 
               <div className="relative aspect-[5/4] overflow-hidden bg-white/5">
                 <Image
-                  src="/images/services/rufing.jpeg"
+                  src="/images/Makyncom/IMG-20261210-WA0015.jpg"
                   alt="Roofing work on a building"
                   fill
                   priority

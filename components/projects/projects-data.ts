@@ -14,7 +14,7 @@ export const projects: Project[] = [
     title: "Building Construction",
     category: "Building Construction",
     description: "Thoughtfully executed construction solutions, from foundations to the finishing touches.",
-    image: "/images/projects/homes.jpg",
+    image: "/images/Makyncom/IMG-20261210-WA0000.jpg",
   },
   {
     id: "project-002",
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Renovations",
     category: "Renovations",
     description: "Transforming existing spaces into modern, functional and beautifully finished environments.",
-    image: "/images/projects/finishing.jpeg",
+    image: "/images/Makyncom/IMG-20261210-WA0003.jpg",
   },
   {
     id: "project-003",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "Roofing and Ceilings",
     category: "Roofing",
     description: "Reliable roofing and ceiling installations designed for durability and a refined finish.",
-    image: "/images/projects/roofingceiling.jpg",
+    image: "/images/Makyncom/IMG-20261210-WA0015.jpg",
   },
   {
     id: "project-006",
@@ -54,6 +54,6 @@ export const projects: Project[] = [
     title: "Painting and Finishings",
     category: "Paintings",
     description: "Professional finishing that brings character, consistency and a polished look to every space.",
-    image: "/images/projects/painting.jpeg",
+    image: "/images/Makyncom/IMG-20261210-WA0036.jpg",
   },
 ];

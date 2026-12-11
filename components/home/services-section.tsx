@@ -9,11 +9,11 @@ import { services } from "@/components/data/home-data";
 
 const serviceImages: Record<string, string> = {
   "Building Construction": "/images/constrrr.jpeg",
-  "Renovations & Remodelling": "/images/services/renovations.jpg",
+  "Renovations & Remodelling": "/images/Makyncom/IMG-20261210-WA0003.jpg",
   "Masonry & Carpentry": "/images/mawe.jpeg",
-  "Roofing & Ceilings": "/images/services/rufing.jpeg",
-  "Painting & Finishing": "/images/services/paint.jpg",
-  "Construction Solutions": "/images/herooo.jpeg",
+  "Roofing & Ceilings": "/images/Makyncom/IMG-20261210-WA0015.jpg",
+  "Painting & Finishing": "/images/Makyncom/IMG-20261210-WA0036.jpg",
+  "Construction Solutions": "/images/Makyncom/IMG-20261210-WA0001.jpg",
 };
 
 export default function ServicesSection() {

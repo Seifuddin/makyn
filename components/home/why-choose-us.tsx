@@ -158,7 +158,7 @@ export default function WhyChooseUs() {
           {/* Featured image */}
           <div className="group relative min-h-[310px] overflow-hidden bg-[#172b3a] sm:min-h-[350px] lg:min-h-[390px]">
             <Image
-              src="/images/abt.jpg"
+              src="/images/Makynco/IMG-20261113-WA0010.jpg"
               alt="Modern building under construction"
               fill
               priority
