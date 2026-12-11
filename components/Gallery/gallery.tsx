@@ -775,52 +775,6 @@ const galleryImages = [
     description: "Another milestone in our construction journey.",
     shape: "normal",
   },
-
-
-  {
-    src: "/images/gallery/1792943151112.jpg",
-    title: "Construction in Progress",
-    category: "Development",
-    description: "Carefully managed construction work.",
-    shape: "normal",
-  },
-  {
-    src: "/images/gallery/1792944510852.jpg",
-    title: "Interior Finishing",
-    category: "Finishing",
-    description: "Attention to detail in every finishing stage.",
-    shape: "normal",
-  },
-  {
-    src: "/images/gallery/1792943026276.jpg",
-    title: "Structural Development",
-    category: "Construction",
-    description: "Strong foundations and reliable workmanship.",
-    shape: "wide",
-  },
-  {
-    src: "/images/gallery/1792944439922.jpg",
-    title: "Completed Project",
-    category: "Architecture",
-    description: "A finished space built with purpose.",
-    shape: "tall",
-  },
-  {
-    src: "/images/gallery/1792944448154.jpg",
-    title: "Building Details",
-    category: "Craftsmanship",
-    description: "Precision and quality in every detail.",
-    shape: "normal",
-  },
-  {
-    src: "/images/gallery/1792944515390.jpg",
-    title: "Our Work",
-    category: "Development",
-    description: "Another milestone in our construction journey.",
-    shape: "normal",
-  },
-
-
   {
     src: "/images/gallery/1792944507845.jpg",
     title: "Construction in Progress",
@@ -1033,14 +987,6 @@ const galleryImages = [
     description: "Precision and quality in every detail.",
     shape: "normal",
   },
-  {
-    src: "/images/gallery/1793082208100.jpg",
-    title: "Our Work",
-    category: "Development",
-    description: "Another milestone in our construction journey.",
-    shape: "normal",
-  },
-
 
   {
     src: "/images/gallery/1793082213778.jpg",
@@ -1092,13 +1038,7 @@ const galleryImages = [
     description: "Another milestone in our construction journey.",
     shape: "normal",
   },
-  {
-    src: "/images/gallery/1793082296470.jpg",
-    title: "Our Work",
-    category: "Development",
-    description: "Another milestone in our construction journey.",
-    shape: "normal",
-  },
+  
   {
     src: "/images/gallery/1793082366069.jpg",
     title: "Our Work",
