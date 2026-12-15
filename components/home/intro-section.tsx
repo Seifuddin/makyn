@@ -1,21 +1,25 @@
 
 import Image from "next/image";
+import ArrowIcon from "@/components/ui/arrow-icon";
 
 const strengths = [
   {
     number: "01",
-    title: "Quality first",
-    description: "Care in every detail.",
+    title: "Quality without compromise",
+    description:
+      "We approach every detail with care, precision and a commitment to high standards.",
   },
   {
     number: "02",
-    title: "Built on trust",
-    description: "Honest, clear communication.",
+    title: "Trust at every stage",
+    description:
+      "Clear communication, honest relationships and accountability throughout every project.",
   },
   {
     number: "03",
-    title: "Made to last",
-    description: "Workmanship with purpose.",
+    title: "Built for the future",
+    description:
+      "We create lasting results through dependable workmanship and thoughtful execution.",
   },
 ];
 
@@ -24,115 +28,158 @@ export default function IntroSection() {
     <section
       id="about"
       aria-labelledby="intro-heading"
-      className="bg-[#f7f6f2] px-5 py-12 text-[#172b3a] sm:px-8 sm:py-14 lg:px-12 lg:py-[4.5rem]"
+      className="overflow-hidden bg-[#f7f6f2] px-5 py-10 text-[#172b3a] sm:px-8 sm:py-12 lg:px-12 lg:py-14"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1400px]">
 
-        {/* Section heading */}
-        <div className="mb-7 flex items-center gap-3">
-          <span className="h-px w-8 bg-[#c99a45]" />
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#a47d37]">
-            Who we are
-          </p>
-          <span className="text-[10px] font-medium tracking-widest text-[#172b3a]/35">
-            / 01
-          </span>
-        </div>
+        {/* Main introduction */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
 
-        {/* Main composition */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-14">
-
-          {/* Image */}
-          <div className="relative">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e3d9]">
-              <Image
-                src="/images/Makynco/IMG-20261113-WA0000.jpg"
-                alt="Construction project by Makyn Construction Company Limited"
-                fill
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-              />
+          {/* Editorial text */}
+          <div className="lg:col-span-5">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="text-[10px] font-bold tracking-[0.2em] text-[#b68a43]">
+                01
+              </span>
+              <span className="h-px w-9 bg-[#b68a43]" />
+              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#172b3a]/55">
+                Discover Makyn
+              </span>
             </div>
 
-            {/* Image identification */}
-            <div className="absolute bottom-0 left-0 bg-[#172b3a] px-4 py-3 sm:px-5">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#dfba77]">
-                MAKYN CONSTRUCTION
-              </p>
-              <p className="mt-1 font-serif text-sm text-white">
-                Built with purpose.
-              </p>
-            </div>
-
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-2 -right-2 -z-0 h-14 w-14 border-b border-r border-[#c99a45]"
-            />
-          </div>
-
-          {/* Company story */}
-          <div className="relative">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#a47d37]">
-              Your trusted construction partner
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#a47d37]">
+              Your vision. Our commitment.
             </p>
 
             <h2
               id="intro-heading"
-              className="max-w-xl font-serif text-[2.15rem] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-4xl lg:text-[2.85rem]"
+              className="max-w-[570px] font-serif text-[clamp(2.7rem,5vw,4.5rem)] leading-[0.99] font-medium tracking-[-0.05em]"
             >
-              We build more than structures.
-              <span className="mt-1 block font-normal italic text-[#b4873d]">
-                We build confidence.
+              More than construction.
+              <span className="mt-1 block italic text-[#a47d37]">
+                A lasting legacy.
               </span>
             </h2>
 
-            <div className="my-5 h-px w-12 bg-[#c99a45]" />
-
-            <div className="max-w-xl space-y-3 text-[13px] leading-[1.8] text-[#172b3a]/70 sm:text-sm">
-              <p>
-                Makyn Construction Company Limited is a construction
-                company in Kenya committed to delivering quality
-                building projects and dependable construction solutions.
+            <div className="mt-6 max-w-[490px] border-l-2 border-[#c99a45] pl-4 sm:pl-5">
+              <p className="text-[14px] leading-[1.8] text-[#172b3a]/80 sm:text-[15px]">
+                At Makyn Construction Company Limited, we believe
+                exceptional construction begins with a clear vision,
+                grows through trust, and stands the test of time.
               </p>
 
-              <p>
-                From residential and commercial building construction
-                to renovations, masonry, carpentry, roofing and finishing
-                works, we combine careful planning, skilled workmanship
-                and attention to detail to bring our clients' projects
-                to life.
+              <p className="mt-3 text-[12px] leading-[1.8] text-[#172b3a]/60 sm:text-[13px]">
+                From building construction and renovations to
+                architectural finishing works, we bring together
+                thoughtful planning, skilled workmanship and
+                attention to every detail.
               </p>
+            </div>
+
+            <a
+              href="/services"
+              className="group mt-6 inline-flex items-center gap-4 border-b border-[#b68a43] pb-2 text-[9px] font-bold uppercase tracking-[0.17em] transition-colors duration-300 hover:text-[#a47d37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b68a43] focus-visible:ring-offset-4"
+            >
+              Explore our expertise
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                <ArrowIcon />
+              </span>
+            </a>
+          </div>
+
+          {/* Architectural photograph */}
+          <div className="lg:col-span-7">
+            <div className="group relative aspect-[5/3] overflow-hidden bg-[#e5e0d7] sm:aspect-[16/9] lg:aspect-[1.48/1]">
+              <Image
+                src="/images/imageconstruction.jpeg"
+                alt="Construction project by Makyn Construction Company Limited"
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 58vw"
+                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/75 via-transparent to-[#101f2b]/10" />
+
+              {/* Image label */}
+              <div className="absolute left-4 top-4 flex items-center gap-2 bg-[#172b3a] px-3 py-2.5 sm:left-6 sm:top-6 sm:px-4">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d4ad6b]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[0.17em] text-white">
+                  Makyn Construction
+                </span>
+              </div>
+
+              {/* Image statement */}
+              <div className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
+                <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#dfba77]">
+                  Our philosophy
+                </span>
+
+                <h3 className="max-w-md font-serif text-xl leading-tight text-white sm:text-2xl lg:text-3xl">
+                  Built with purpose. Made to endure.
+                </h3>
+              </div>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.17em] text-[#172b3a]/45">
+              <span>Construction excellence</span>
+              <span>Kenya</span>
             </div>
           </div>
         </div>
 
-        {/* Values strip */}
-        <div className="mt-9 grid grid-cols-3 border-y border-[#172b3a]/15">
-          {strengths.map((strength, index) => (
-            <div
-              key={strength.number}
-              className={`py-4 pr-2 sm:py-5 sm:pr-5 ${
-                index > 0
-                  ? "border-l border-[#172b3a]/15 pl-3 sm:pl-6"
-                  : ""
-              }`}
-            >
-              <div className="mb-2 flex items-center gap-2">
-                <span className="text-[9px] font-bold tracking-widest text-[#b4873d]">
+        {/* Company principles */}
+        <div className="mt-9 border-t border-[#172b3a]/15 pt-5 sm:mt-10 sm:pt-6">
+
+          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a47d37]">
+                What defines us
+              </p>
+              <h3 className="font-serif text-xl tracking-[-0.025em] sm:text-2xl">
+                The principles behind every project.
+              </h3>
+            </div>
+
+            <span className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#172b3a]/40">
+              The Makyn standard
+            </span>
+          </div>
+
+          <div className="grid border-y border-[#172b3a]/10 sm:grid-cols-3 sm:divide-x sm:divide-[#172b3a]/10">
+            {strengths.map((strength) => (
+              <article
+                key={strength.number}
+                className="group grid grid-cols-[32px_1fr] gap-3 border-b border-[#172b3a]/10 py-4 last:border-b-0 sm:border-b-0 sm:px-5 sm:py-5 first:sm:pl-0 last:sm:pr-0"
+              >
+                <span className="pt-0.5 font-serif text-sm text-[#b68a43]">
                   {strength.number}
                 </span>
-                <span className="h-px w-4 bg-[#c99a45]/60" />
-              </div>
 
-              <h3 className="text-[11px] font-semibold sm:text-sm">
-                {strength.title}
-              </h3>
+                <div>
+                  <h4 className="text-[12px] font-semibold tracking-[-0.01em] transition-colors duration-300 group-hover:text-[#a47d37] sm:text-[13px]">
+                    {strength.title}
+                  </h4>
 
-              <p className="mt-1 text-[9px] leading-relaxed text-[#172b3a]/55 sm:text-xs">
-                {strength.description}
-              </p>
-            </div>
-          ))}
+                  <p className="mt-1.5 max-w-[310px] text-[11px] leading-[1.7] text-[#172b3a]/60 sm:text-xs">
+                    {strength.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+        </div>
+
+        {/* Company signature */}
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/40">
+            Makyn Construction Company Limited
+          </span>
+
+          <span className="font-serif text-[11px] italic text-[#a47d37]">
+            Building with purpose.
+          </span>
         </div>
 
       </div>

@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const testimonials = [
@@ -23,111 +26,234 @@ const testimonials = [
     project: "Painting & Finishing",
     number: "03",
   },
+  {
+    quote:
+      "The construction process was well coordinated, and the team maintained a strong focus on quality and professionalism.",
+    name: "Project Client",
+    project: "Building Construction",
+    number: "04",
+  },
+  {
+    quote:
+      "We appreciated the attention given to the finer details. The workmanship and overall approach made a positive impression.",
+    name: "Property Developer",
+    project: "Interior Finishing",
+    number: "05",
+  },
+  {
+    quote:
+      "The team approached the project with commitment and care, making the entire experience straightforward and reassuring.",
+    name: "Commercial Client",
+    project: "Commercial Projects",
+    number: "06",
+  },
 ];
 
 export default function TestimonialsSection() {
+  const [visibleCount, setVisibleCount] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const tablet = window.matchMedia("(min-width: 640px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+
+    const updateVisibleCount = () => {
+      const count = desktop.matches ? 3 : tablet.matches ? 2 : 1;
+      setVisibleCount(count);
+      setActiveIndex(0);
+    };
+
+    updateVisibleCount();
+
+    tablet.addEventListener("change", updateVisibleCount);
+    desktop.addEventListener("change", updateVisibleCount);
+
+    return () => {
+      tablet.removeEventListener("change", updateVisibleCount);
+      desktop.removeEventListener("change", updateVisibleCount);
+    };
+  }, []);
+
+  const pageStarts = Array.from(
+    {
+      length: Math.ceil(
+        (testimonials.length - visibleCount) / visibleCount
+      ) + 1,
+    },
+    (_, index) =>
+      Math.min(
+        index * visibleCount,
+        testimonials.length - visibleCount
+      )
+  ).filter((value, index, array) => array.indexOf(value) === index);
+
+  const currentPage = Math.max(
+    0,
+    pageStarts.indexOf(activeIndex)
+  );
+
+  const previous = () => {
+    setActiveIndex(
+      pageStarts[
+        currentPage === 0 ? pageStarts.length - 1 : currentPage - 1
+      ]
+    );
+  };
+
+  const next = () => {
+    setActiveIndex(
+      pageStarts[
+        currentPage === pageStarts.length - 1 ? 0 : currentPage + 1
+      ]
+    );
+  };
+
+  const cardWidth = `calc((100% - ${12 * (visibleCount - 1)}px) / ${visibleCount})`;
+
   return (
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden bg-[#f7f5f0] px-6 py-12 text-[#172b3a] sm:px-10 lg:px-16 lg:py-14"
+      className="overflow-hidden bg-[#f7f5f0] px-5 py-8 text-[#172b3a] sm:px-8 sm:py-10 lg:px-12 lg:py-11"
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#bd9143]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#98702f]">
-                Clients Testimonials
+            <div className="mb-2 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#bd9143]" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.23em] text-[#98702f]">
+                Voices of our clients
               </span>
             </div>
 
             <h2
               id="testimonials-heading"
-              className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[54px]"
+              className="font-serif text-[32px] leading-[1.08] tracking-[-0.04em] sm:text-[40px] lg:text-[46px]"
             >
-              Built on trust.
-              <br />
-              <span className="font-normal italic text-[#b28743]">
-                Remembered for quality.
+              The experience
+              <span className="ml-2 font-normal italic text-[#b28743]">
+                behind the work.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-7 text-[#172b3a]/65 md:pb-1">
-            Behind every successful project is a relationship
-            built on trust, clear communication and a shared
-            commitment to excellence.
+          <p className="max-w-[330px] text-[12px] leading-[1.7] text-[#172b3a]/60">
+            Every project is a collaboration. Discover the experiences
+            and relationships that shape the work we do.
           </p>
         </div>
 
-        {/* Compact testimonial composition */}
-        <div className="grid border-y border-[#172b3a]/15 lg:grid-cols-[1.12fr_0.88fr]">
-          {/* Featured testimonial */}
-          <article className="relative flex flex-col justify-between py-6 pr-0 lg:min-h-[190px] lg:pr-12">
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-semibold tabular-nums text-[#a77c35]">
-                01
-              </span>
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[#172b3a]/45">
-                Residential Construction
-              </span>
-            </div>
-
-            <blockquote className="my-5 max-w-[650px] font-serif text-lg leading-[1.5] tracking-[-0.025em] text-[#172b3a] sm:text-xl lg:text-[22px]">
-              “{testimonials[0].quote}”
-            </blockquote>
-
-            <div className="flex items-center gap-3">
-              <span className="h-px w-5 bg-[#bd9143]" />
-              <span className="text-xs font-semibold">
-                {testimonials[0].name}
-              </span>
-            </div>
-          </article>
-
-          {/* Supporting testimonials */}
-          <div className="grid border-t border-[#172b3a]/15 lg:border-l lg:border-t-0">
-            {testimonials.slice(1).map((testimonial) => (
+        {/* Responsive testimonial slider */}
+        <div className="overflow-hidden">
+          <div
+            className="flex items-stretch gap-3 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transform: `translateX(calc(-${activeIndex} * ((100% + 12px) / ${visibleCount})))`,
+            }}
+          >
+            {testimonials.map((testimonial) => (
               <article
                 key={testimonial.number}
-                className="grid grid-cols-[34px_1fr] gap-3 py-5 first:border-b first:border-[#172b3a]/15 lg:px-7"
+                style={{ flex: `0 0 ${cardWidth}` }}
+                className="flex min-w-0 flex-col border border-[#172b3a]/10 bg-white p-4 shadow-[0_8px_28px_rgba(23,43,58,0.035)] sm:p-4"
               >
-                <span className="pt-0.5 text-[10px] font-semibold tabular-nums text-[#a77c35]">
-                  {testimonial.number}
-                </span>
-
-                <div>
-                  <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#172b3a]/45">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#98702f]">
                     {testimonial.project}
-                  </p>
+                  </span>
 
-                  <blockquote className="max-w-md font-serif text-sm leading-[1.6] text-[#172b3a]/85 sm:text-[15px]">
-                    “{testimonial.quote}”
-                  </blockquote>
+                  <span className="shrink-0 font-serif text-xs tabular-nums text-[#172b3a]/35">
+                    {testimonial.number}
+                  </span>
+                </div>
 
-                  <p className="mt-3 text-xs font-semibold text-[#172b3a]">
-                    {testimonial.name}
-                  </p>
+                <div className="mb-2 font-serif text-[36px] leading-[0.7] text-[#bd9143]/65">
+                  “
+                </div>
+
+                <blockquote className="flex-1 font-serif text-[15px] leading-[1.55] tracking-[-0.015em] text-[#172b3a]">
+                  {testimonial.quote}
+                </blockquote>
+
+                <div className="mt-4 flex items-center gap-3 border-t border-[#172b3a]/10 pt-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#bd9143]/40 bg-[#f7f5f0] font-serif text-sm italic text-[#98702f]">
+                    {testimonial.name.charAt(0)}
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-semibold text-[#172b3a]">
+                      {testimonial.name}
+                    </p>
+                    <p className="mt-0.5 text-[8px] uppercase tracking-[0.12em] text-[#172b3a]/45">
+                      Project client
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </div>
 
+        {/* Slider navigation */}
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {pageStarts.map((pageStart, index) => (
+              <button
+                key={pageStart}
+                type="button"
+                onClick={() => setActiveIndex(pageStart)}
+                aria-label={`Go to testimonial group ${index + 1}`}
+                aria-current={activeIndex === pageStart ? "true" : undefined}
+                className={`h-[3px] transition-all duration-300 ${
+                  activeIndex === pageStart
+                    ? "w-9 bg-[#bd9143]"
+                    : "w-4 bg-[#172b3a]/20 hover:bg-[#bd9143]/60"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="mr-1 text-[10px] tabular-nums text-[#172b3a]/45">
+              {String(activeIndex + 1).padStart(2, "0")} –{" "}
+              {String(
+                Math.min(activeIndex + visibleCount, testimonials.length)
+              ).padStart(2, "0")}{" "}
+              / 06
+            </span>
+
+            <button
+              type="button"
+              onClick={previous}
+              aria-label="Previous testimonials"
+              className="flex h-9 w-9 items-center justify-center border border-[#172b3a]/15 text-[#172b3a] transition-colors hover:border-[#172b3a] hover:bg-[#172b3a] hover:text-white"
+            >
+              ←
+            </button>
+
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next testimonials"
+              className="flex h-9 w-9 items-center justify-center border border-[#172b3a] bg-[#172b3a] text-white transition-colors hover:border-[#bd9143] hover:bg-[#bd9143] hover:text-[#172b3a]"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
         {/* Closing detail */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-serif text-base italic text-[#172b3a]/70">
-            Every project deserves exceptional care.
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#172b3a]/10 pt-4">
+          <p className="font-serif text-sm italic text-[#172b3a]/65">
+            Good work leaves a lasting impression.
           </p>
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-[#98702f] transition-colors hover:text-[#172b3a]"
+            className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#98702f] transition-colors hover:text-[#172b3a]"
           >
-            Let's discuss your project
+            Start a conversation
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               ↗
             </span>
