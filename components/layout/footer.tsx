@@ -24,7 +24,7 @@ const services = [
 const socialLinks = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/hassankombeali",
     icon: (
       <path
         d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.8-.1-1.6-.2-2.4-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5V13h2.7v8h3.3Z"
@@ -34,7 +34,7 @@ const socialLinks = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/maktafkinyua?utm_source=qr&bqrl=MWNoZHkzd3Y3N3g3Yg==",
     icon: (
       <>
         <rect
@@ -59,7 +59,7 @@ const socialLinks = [
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com/",
+    href: "https://vm.tiktok.com/ZS95E2VVEauJT-LHJON/",
     icon: (
       <path
         d="M14 3v11.1a3.3 3.3 0 1 1-2.8-3.3V8a6.3 6.3 0 1 0 6 6.1V8.8a8.1 8.1 0 0 0 3.3.7V6.4A5.1 5.1 0 0 1 16 3H14Z"
@@ -67,19 +67,10 @@ const socialLinks = [
       />
     ),
   },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    icon: (
-      <path
-        d="M5 8.5H2V21h3V8.5ZM3.5 3A1.8 1.8 0 1 0 3.5 6.6 1.8 1.8 0 0 0 3.5 3ZM22 13.2c0-3.8-2-5.5-4.6-5.5a4 4 0 0 0-3.6 2V8.5h-3V21h3v-6.2c0-1.6.3-3.2 2.3-3.2s2 1.9 2 3.3V21h3.1l.8-7.8Z"
-        fill="currentColor"
-      />
-    ),
-  },
+  
   {
     name: "WhatsApp",
-    href: "https://wa.me/",
+    href: "https://wa.me/254790112697",
     icon: (
       <>
         <path
