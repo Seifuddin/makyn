@@ -29,14 +29,13 @@ const socialLinks = [
       </svg>
     ),
   },
- {
+  {
     name: "TikTok",
     href: "https://vm.tiktok.com/ZS95E2VVEauJT-LHJON/",
     icon: (
-      <path
-        d="M14 3v11.1a3.3 3.3 0 1 1-2.8-3.3V8a6.3 6.3 0 1 0 6 6.1V8.8a8.1 8.1 0 0 0 3.3.7V6.4A5.1 5.1 0 0 1 16 3H14Z"
-        fill="currentColor"
-      />
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.9 3H22l-6.8 7.8L23.2 21h-6.3L12 14.7 6.5 21H3.4l7.3-8.4L3 3h6.5l4.5 6 4.9-6Zm-1.1 16h1.7L8.5 4.9H6.7L17.8 19Z" />
+      </svg>
     ),
   },
 ];
