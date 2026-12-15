@@ -15,7 +15,7 @@ import StatsCounter from "@/components/home/stats-counter";
 import CTASection from "@/components/home/cta-section";
 import MaterialUniverse from "@/components/about/MaterialUniverse";
 import BuildingCategories from "@/components/building-categories/BuildingCategories";
-import FeaturedArticle from "@/components/blog/FeaturedArticle";
+import HomepageArticles from "@/components/blog/HomepageArticles";
 
 
 export default function Home() {
@@ -33,7 +33,7 @@ export default function Home() {
       <FAQSection />
       <BuildingCategories />
       <TestimonialsSection />
-      <FeaturedArticle />
+      <HomepageArticles />
     </main>
   );
 }

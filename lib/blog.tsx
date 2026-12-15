@@ -18,6 +18,13 @@ export type BlogArticle = {
   content: ReactNode;
 };
 
+export const getHomepageArticles = (count = 3) => {
+  // Featured first, then fill with the rest in order.
+  const featured = blogArticles.filter((a) => a.featured);
+  const rest = blogArticles.filter((a) => !a.featured);
+  return [...featured, ...rest].slice(0, count);
+};
+
 export const blogArticles: BlogArticle[] = [
   {
   slug: "building-mistakes-to-avoid",
