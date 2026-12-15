@@ -91,7 +91,7 @@ export default function IntroSection() {
           <div className="lg:col-span-7">
             <div className="group relative aspect-[5/3] overflow-hidden bg-[#e5e0d7] sm:aspect-[16/9] lg:aspect-[1.48/1]">
               <Image
-                src="/images/imageconstruction.jpeg"
+                src="/images/Makynco/IMG-20261113-WA0010.jpg"
                 alt="Construction project by Makyn Construction Company Limited"
                 fill
                 priority
