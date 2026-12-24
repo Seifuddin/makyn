@@ -4,22 +4,342 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  X,
+  Sparkles,
+  Building2,
+  Hammer,
+  HardHat,
+  Paintbrush,
+  House,
+  Wrench,
+} from "lucide-react";
 import ArrowIcon from "@/components/ui/arrow-icon";
 import { services } from "@/components/data/home-data";
 
 const serviceImages: Record<string, string> = {
   "Building Construction": "/images/constrrr.jpeg",
-  "Renovations & Remodelling": "/images/Makyncom/IMG-20261210-WA0003.jpg",
+  "Renovations & Remodelling":
+    "/images/Makyncom/IMG-20261210-WA0003.jpg",
   "Masonry & Carpentry": "/images/mawe.jpeg",
-  "Roofing & Ceilings": "/images/Makyncom/IMG-20261210-WA0015.jpg",
-  "Painting & Finishing": "/images/Makyncom/IMG-20261210-WA0036.jpg",
-  "Construction Solutions": "/images/Makyncom/IMG-20261210-WA0001.jpg",
+  "Roofing & Ceilings":
+    "/images/Makyncom/IMG-20261210-WA0015.jpg",
+  "Painting & Finishing":
+    "/images/Makyncom/IMG-20261210-WA0036.jpg",
+  "Construction Solutions":
+    "/images/Makyncom/IMG-20261210-WA0001.jpg",
 };
 
+const serviceDetails: Record<string, string[]> = {
+  "Building Construction": [
+    "Residential construction",
+    "Commercial building projects",
+    "Structural works and foundations",
+    "Project supervision",
+    "Building extensions",
+  ],
+  "Renovations & Remodelling": [
+    "Residential renovations",
+    "Commercial property upgrades",
+    "Interior remodelling",
+    "Structural alterations",
+    "Property improvements",
+  ],
+  "Masonry & Carpentry": [
+    "Brickwork and blockwork",
+    "Concrete and masonry works",
+    "Custom carpentry",
+    "Doors and fittings",
+    "General woodwork",
+  ],
+  "Roofing & Ceilings": [
+    "Roof installation",
+    "Roof repairs and maintenance",
+    "Ceiling installation",
+    "Roof structures",
+    "Ceiling finishing",
+  ],
+  "Painting & Finishing": [
+    "Interior painting",
+    "Exterior painting",
+    "Surface preparation",
+    "Decorative finishes",
+    "Final construction finishing",
+  ],
+  "Construction Solutions": [
+    "Construction consultation",
+    "Project planning",
+    "Site supervision",
+    "Building maintenance",
+    "General construction works",
+  ],
+};
+
+const serviceCategories: Record<string, string> = {
+  "Building Construction": "Construction",
+  "Renovations & Remodelling": "Renovation",
+  "Masonry & Carpentry": "Craftsmanship",
+  "Roofing & Ceilings": "Roofing",
+  "Painting & Finishing": "Finishing",
+  "Construction Solutions": "Solutions",
+};
+
+const serviceIcons: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  "Building Construction": Building2,
+  "Renovations & Remodelling": House,
+  "Masonry & Carpentry": Hammer,
+  "Roofing & Ceilings": HardHat,
+  "Painting & Finishing": Paintbrush,
+  "Construction Solutions": Wrench,
+};
+
+type Service = (typeof services)[number];
+
+function ServiceCard({
+  service,
+  onViewDetails,
+}: {
+  service: Service;
+  onViewDetails: (service: Service) => void;
+}) {
+  const image = serviceImages[service.title];
+  const details = serviceDetails[service.title] ?? [];
+  const Icon = serviceIcons[service.title] ?? Building2;
+
+  return (
+    <article className="group relative h-full">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+
+        {/* Service image */}
+        <div className="relative h-52 w-full overflow-hidden bg-[#172b3a]">
+          {image ? (
+            <Image
+              src={image}
+              alt={`${service.title} by Makyn Construction`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-xs text-white/60">
+              Image unavailable
+            </div>
+          )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/95 via-[#172b3a]/30 to-transparent" />
+
+          {/* Category badge */}
+          <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-sm">
+            <Sparkles size={11} className="text-[#c99a45]" />
+            <span className="text-[9px] font-semibold uppercase tracking-wider text-[#172b3a]">
+              {serviceCategories[service.title] ?? "Our Services"}
+            </span>
+          </div>
+
+          {/* Icon, title and description */}
+          <div className="absolute bottom-3 left-3 right-3">
+            <div className="relative flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/40 bg-white/95 shadow-sm backdrop-blur-sm">
+                <Icon className="h-5 w-5 text-[#c99a45]" />
+              </div>
+
+              <h3 className="mb-1 text-base font-bold leading-tight text-white sm:text-lg">
+                {service.title}
+              </h3>
+            </div>
+
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/90">
+              {service.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Card content */}
+        <div className="relative flex flex-1 flex-col p-4">
+          {/* Decorative corner */}
+          <div className="absolute right-0 top-0 h-12 w-12 overflow-hidden">
+            <div className="absolute -right-6 -top-6 h-12 w-12 rotate-45 bg-[#c99a45]/10" />
+          </div>
+
+          {/* Service highlights */}
+          <div className="mb-5 flex-1 space-y-1.5">
+            {details.slice(0, 3).map((detail) => (
+              <div
+                key={detail}
+                className="flex items-center gap-2.5"
+              >
+                <CheckCircle2
+                  size={15}
+                  strokeWidth={1.8}
+                  className="shrink-0 text-[#c99a45]"
+                />
+                <span className="text-xs leading-5 text-[#172b3a]/75">
+                  {detail}
+                </span>
+              </div>
+            ))}
+
+            {details.length > 3 && (
+              <p className="pl-6 pt-1 text-[11px] font-medium text-[#a47d37]">
+                +{details.length - 3} more services
+              </p>
+            )}
+          </div>
+
+          {/* Card actions */}
+          <div className="flex items-center gap-2 border-t border-gray-100 pt-4">
+            <button
+              type="button"
+              onClick={() => onViewDetails(service)}
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md bg-[#172b3a] px-3 py-2.5 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#a47d37]"
+            >
+              View Details
+              <ExternalLink size={13} />
+            </button>
+
+            <Link
+              href="/contact"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md border border-[#c99a45]/60 bg-white px-3 py-2.5 text-[10px] font-semibold text-[#172b3a] transition-all duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-white"
+            >
+              Enquire
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ServiceModal({
+  service,
+  onClose,
+}: {
+  service: Service;
+  onClose: () => void;
+}) {
+  const image = serviceImages[service.title];
+  const details = serviceDetails[service.title] ?? [];
+  const Icon = serviceIcons[service.title] ?? Building2;
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/60 px-4 py-5 backdrop-blur-sm"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="service-modal-title"
+        className="my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {/* Modal image */}
+        <div className="relative h-48 w-full overflow-hidden bg-[#172b3a]">
+          {image && (
+            <Image
+              src={image}
+              alt={`${service.title} by Makyn Construction`}
+              fill
+              sizes="(max-width: 640px) 100vw, 512px"
+              className="object-cover"
+            />
+          )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/95 via-[#172b3a]/20 to-transparent" />
+
+          {/* Icon and title */}
+          <div className="absolute bottom-4 left-4 right-14 flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white shadow-md">
+              <Icon className="h-5 w-5 text-[#c99a45]" />
+            </div>
+
+            <h3
+              id="service-modal-title"
+              className="text-xl font-bold leading-tight text-white"
+            >
+              {service.title}
+            </h3>
+          </div>
+
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close service details"
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-[#101f2b]/70 text-white transition-colors hover:bg-[#c99a45]"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Modal content */}
+        <div className="p-5 sm:p-6">
+          <p className="text-sm leading-7 text-[#172b3a]/70">
+            {service.description}
+          </p>
+
+          {/* Detailed service list */}
+          <div className="mt-6">
+            <h4 className="mb-4 text-sm font-bold text-[#172b3a]">
+              What We Offer
+            </h4>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {details.map((detail) => (
+                <div
+                  key={detail}
+                  className="flex items-center gap-2.5 rounded-lg bg-[#f7f6f2] p-3"
+                >
+                  <CheckCircle2
+                    size={15}
+                    strokeWidth={1.8}
+                    className="shrink-0 text-[#c99a45]"
+                  />
+                  <span className="text-xs leading-5 text-[#172b3a]/80">
+                    {detail}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Modal actions */}
+          <div className="mt-6 space-y-3">
+            <Link
+              href="/contact"
+              onClick={onClose}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#172b3a] px-4 py-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#a47d37]"
+            >
+              Enquire About This Service
+              <ArrowRight size={15} />
+            </Link>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-xs font-semibold text-[#172b3a] transition-colors hover:border-[#c99a45] hover:bg-[#f7f6f2]"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ServicesSection() {
-  const [selectedService, setSelectedService] = useState<
-    (typeof services)[number] | null
-  >(null);
+  const [selectedService, setSelectedService] = useState<Service | null>(
+    null
+  );
 
   useEffect(() => {
     if (!selectedService) return;
@@ -43,166 +363,61 @@ export default function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-[#f7f6f2] px-5 py-11 text-[#172b3a] sm:px-8 sm:py-14 lg:px-12 lg:py-16"
+      className="relative overflow-hidden bg-gradient-to-b from-white to-[#f7f6f2] px-5 py-16 text-[#172b3a] sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
-        <div className="mb-7 flex flex-col justify-between gap-5 border-b border-[#172b3a]/15 pb-6 sm:mb-9 sm:flex-row sm:items-end lg:mb-10 lg:pb-7">
-
-          <div className="max-w-2xl">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#a47d37]">
-                02 / 06
-              </span>
-              <span className="h-px w-8 bg-[#c99a45]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#172b3a]/55">
-                What we do
-              </span>
-            </div>
-
-            <h2
-              id="services-heading"
-              className="font-serif text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]"
-            >
-              Our areas of
-              <span className="ml-2 font-normal italic text-[#a47d37]">
-                expertise.
-              </span>
-            </h2>
+        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#c99a45]/30 bg-white px-4 py-2 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-[#c99a45]" />
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a47d37]">
+              What We Do
+            </span>
           </div>
 
-          <div className="max-w-sm sm:pb-1">
-            <p className="text-[12px] leading-6 text-[#172b3a]/65 sm:text-[13px]">
-              Practical solutions. Skilled workmanship. A commitment
-              to getting the details right, from the first foundation
-              to the final finish.
-            </p>
+          <h2
+            id="services-heading"
+            className="text-3xl font-bold leading-tight tracking-tight text-[#172b3a] sm:text-4xl"
+          >
+            Building Excellence,
+            <span className="text-[#a47d37]"> Delivering Quality.</span>
+          </h2>
 
-            <div className="mt-3 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#bd9143]" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[#172b3a]/55">
-                Quality in every detail
-              </span>
-            </div>
-          </div>
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#c99a45]" />
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#172b3a]/65">
+            At Makyn Construction Company Limited, we provide dependable
+            construction services backed by skilled workmanship, careful
+            planning and a commitment to quality at every stage.
+          </p>
         </div>
 
         {/* Services grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {services.map((service, index) => {
-            const image = serviceImages[service.title];
-
-            return (
-              <article
-                key={service.number}
-                className="group relative flex min-w-0 flex-col overflow-hidden border border-[#172b3a]/10 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-[#bd9143]/45 hover:shadow-[0_15px_35px_rgba(23,43,58,0.09)]"
-              >
-                {/* Service image */}
-                <div className="group/image relative aspect-[16/9] w-full overflow-hidden bg-[#e8e3d9]">
-                  {image ? (
-                    <Image
-                      src={image}
-                      alt={`${service.title} by Makyn Construction`}
-                      fill
-                      priority={index === 0}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                  ) : (
-                    <div
-                      role="img"
-                      aria-label={`${service.title} image unavailable`}
-                      className="flex h-full w-full items-center justify-center bg-[#172b3a] text-xs text-white/60"
-                    >
-                      Image unavailable
-                    </div>
-                  )}
-
-                  {/* Refined image overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/70 via-[#172b3a]/5 to-transparent" />
-
-                  {/* Service number */}
-                  <div className="absolute bottom-4 left-5 flex items-center gap-3">
-                    <span className="font-serif text-xl text-white/90">
-                      {service.number}
-                    </span>
-                    <span className="h-px w-7 bg-[#dfba77]" />
-                  </div>
-
-                  {/* Quick view icon */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedService(service)}
-                    aria-label={`Quick view ${service.title}`}
-                    className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-white/50 bg-[#172b3a]/55 text-white backdrop-blur-sm transition-all duration-300 hover:border-[#c99a45] hover:bg-[#c99a45]"
-                  >
-                    <ArrowIcon />
-                  </button>
-
-                  {/* Gold image accent */}
-                  <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#c99a45] transition-all duration-500 group-hover:w-full" />
-                </div>
-
-                {/* Card content */}
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <div className="flex-1">
-                    <div className="mb-2 flex items-center gap-2">
-                      <span className="h-px w-5 bg-[#c99a45]" />
-                      <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#a47d37]">
-                        Makyn expertise
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif text-[19px] font-semibold leading-tight tracking-[-0.025em] text-[#172b3a] sm:text-xl">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-2 text-[12px] leading-[1.75] text-[#172b3a]/65 sm:text-[13px]">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  {/* Card actions */}
-                  <div className="mt-5 flex items-center gap-3 border-t border-[#172b3a]/10 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedService(service)}
-                      className="inline-flex min-h-9 flex-1 items-center justify-center bg-[#172b3a] px-3 py-2.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-[#a47d37] sm:text-[10px]"
-                    >
-                      Quick view
-                    </button>
-
-                    <Link
-                      href="/services"
-                      className="group/link inline-flex min-h-9 flex-1 items-center justify-center gap-2 border border-[#172b3a]/20 px-2 py-2.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#172b3a] transition-all duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-white sm:text-[10px]"
-                    >
-                      Explore services
-                      <span className="transition-transform duration-300 group-hover/link:translate-x-1">
-                        <ArrowIcon />
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <ServiceCard
+              key={service.number}
+              service={service}
+              onViewDetails={setSelectedService}
+            />
+          ))}
         </div>
 
         {/* Section footer */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#172b3a]/15 pt-4">
-          <div className="flex items-center gap-2">
-            <span className="h-[2px] w-5 bg-[#c99a45]" />
-            <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/45">
+        <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-[#172b3a]/10 pt-6 sm:flex-row">
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-7 bg-[#c99a45]" />
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#172b3a]/55">
               MAKYN CONSTRUCTION COMPANY LIMITED
-            </p>
+            </span>
           </div>
 
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.13em] text-[#172b3a] transition-colors hover:text-[#a47d37]"
+            className="group inline-flex items-center gap-2 rounded-md bg-[#172b3a] px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#a47d37]"
           >
-            View all services
+            Explore All Services
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               <ArrowIcon />
             </span>
@@ -210,96 +425,12 @@ export default function ServicesSection() {
         </div>
       </div>
 
-      {/* Service Quick View Modal */}
+      {/* Service details modal */}
       {selectedService && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#101f2b]/85 px-4 py-5 backdrop-blur-sm"
-          onClick={() => setSelectedService(null)}
-          role="presentation"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-modal-title"
-            className="relative my-auto w-full max-w-lg overflow-hidden border border-white/15 bg-[#f7f6f2] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            {/* Modal image */}
-            <div className="group relative aspect-[16/8] w-full overflow-hidden bg-[#172b3a]/10">
-              {serviceImages[selectedService.title] && (
-                <Image
-                  src={serviceImages[selectedService.title]}
-                  alt={selectedService.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 512px"
-                  className="object-cover"
-                />
-              )}
-
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101f2b]/75 to-transparent" />
-
-              <div className="absolute bottom-4 left-5 flex items-center gap-3">
-                <span className="font-serif text-xl text-white">
-                  {selectedService.number}
-                </span>
-                <span className="h-px w-7 bg-[#dfba77]" />
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/90">
-                  Our services
-                </span>
-              </div>
-
-              {/* Close button */}
-              <button
-                type="button"
-                onClick={() => setSelectedService(null)}
-                aria-label="Close service details"
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-white/50 bg-[#101f2b]/65 text-xl text-white transition-colors hover:border-[#c99a45] hover:bg-[#c99a45]"
-              >
-                ×
-              </button>
-            </div>
-
-            {/* Modal content */}
-            <div className="p-5 sm:p-7">
-              <div className="mb-3 flex items-center gap-3">
-                <span className="h-px w-7 bg-[#c99a45]" />
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#a47d37]">
-                  Makyn Construction
-                </span>
-              </div>
-
-              <h3
-                id="service-modal-title"
-                className="font-serif text-2xl font-semibold leading-tight tracking-[-0.03em] text-[#172b3a] sm:text-3xl"
-              >
-                {selectedService.title}
-              </h3>
-
-              <p className="mt-3 text-[13px] leading-7 text-[#172b3a]/70">
-                {selectedService.description}
-              </p>
-
-              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                <Link
-                  href="/services"
-                  onClick={() => setSelectedService(null)}
-                  className="flex flex-1 items-center justify-center gap-2 bg-[#172b3a] px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#a47d37]"
-                >
-                  Explore services
-                  <ArrowIcon />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(null)}
-                  className="flex flex-1 items-center justify-center border border-[#172b3a]/20 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#172b3a] transition-colors hover:border-[#c99a45] hover:text-[#a47d37]"
-                >
-                  Close details
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ServiceModal
+          service={selectedService}
+          onClose={() => setSelectedService(null)}
+        />
       )}
     </section>
   );
