@@ -2,7 +2,8 @@
 "use client";
 
 import { useState } from "react";
-import ArrowIcon from "@/components/ui/arrow-icon";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 const faqs = [
   {
@@ -44,68 +45,82 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-hidden bg-[#f7f5f0] px-5 py-16 text-[#172b3a] sm:py-20"
+      className="relative overflow-hidden bg-[#f7f6f2] px-5 py-14 text-[#172b3a] sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
+
         <div className="grid gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          {/* Introduction */}
+
+          {/* INTRODUCTION */}
           <div className="relative lg:sticky lg:top-24 lg:self-start">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-px w-7 bg-[#bd9143]" />
-              <p className="text-[10px] font-bold tracking-[0.2em] text-[#8d692e]">
-                FREQUENTLY ASKED QUESTIONS
+
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#c99a45]" />
+
+              <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#a47d37]">
+                Frequently Asked Questions
               </p>
             </div>
 
             <h2
               id="faq-heading"
-              className="max-w-md font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-[2.8rem]"
+              className="max-w-md text-3xl font-semibold leading-[1.12] tracking-[-0.045em] sm:text-4xl lg:text-[2.8rem]"
             >
-              Good projects
-              <span className="block font-normal italic text-[#a77c35]">
-                start with clarity.
+              Everything you need
+              <span className="block text-[#a47d37]">
+                to know before building.
               </span>
             </h2>
 
-            <p className="mt-3 max-w-sm text-sm leading-6 text-[#172b3a]/65">
-              Find answers to common questions about our construction
-              services, project planning and getting started.
+            <p className="mt-4 max-w-sm text-[13px] leading-6 text-[#172b3a]/65">
+              Planning a construction project comes with important
+              questions. Find helpful information about our services,
+              quotations and working with Makyn.
             </p>
 
-            {/* Contact prompt */}
+            {/* CONTACT PROMPT */}
             <div className="mt-7 max-w-sm border-t border-[#172b3a]/15 pt-5">
-              <p className="text-sm font-semibold">
-                Have a project in mind?
+
+              <p className="text-sm font-semibold text-[#172b3a]">
+                Still have questions?
               </p>
 
               <p className="mt-1 text-xs leading-5 text-[#172b3a]/60">
-                Talk to us about what you want to build.
+                Our team is ready to discuss your construction plans.
               </p>
 
-              <a
-                href="#contact"
-                className="group mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#8d692e] transition-colors hover:text-[#172b3a]"
+              <Link
+                href="/contact"
+                className="group mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#a47d37] transition-colors duration-300 hover:text-[#172b3a]"
               >
                 Talk to our team
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowIcon />
-                </span>
-              </a>
+
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+
             </div>
 
-            {/* Decorative architectural detail */}
-            <div className="pointer-events-none absolute -right-2 top-1 hidden h-28 w-28 border-r border-t border-[#bd9143]/25 lg:block" />
+            {/* DECORATIVE DETAIL */}
+            <div className="pointer-events-none absolute right-0 top-0 hidden h-24 w-24 border-r border-t border-[#c99a45]/25 lg:block" />
+
           </div>
 
-          {/* FAQ panel */}
+          {/* FAQ ACCORDION */}
           <div className="relative">
+
             <div className="mb-3 flex items-center justify-between border-b border-[#172b3a]/15 pb-3">
+
               <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#172b3a]/45">
-                Questions & answers
+                Questions & Answers
               </span>
+
               <span className="text-[10px] tabular-nums text-[#172b3a]/45">
-                01 — 06
+                06 Questions
               </span>
+
             </div>
 
             <div>
@@ -117,10 +132,10 @@ export default function FAQSection() {
                 return (
                   <article
                     key={faq.question}
-                    className={`relative border-b transition-colors duration-300 ${
+                    className={`border-b transition-colors duration-300 ${
                       isOpen
-                        ? "border-[#bd9143]/55"
-                        : "border-[#172b3a]/12"
+                        ? "border-[#c99a45]/60"
+                        : "border-[#172b3a]/10"
                     }`}
                   >
                     <h3>
@@ -132,57 +147,46 @@ export default function FAQSection() {
                         onClick={() =>
                           setOpenIndex(isOpen ? null : index)
                         }
-                        className="group flex w-full items-center gap-4 py-[17px] text-left sm:py-[19px]"
+                        className="group flex w-full items-center gap-4 py-5 text-left"
                       >
-                        {/* Number */}
+
+                        {/* NUMBER */}
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center text-[10px] font-semibold tabular-nums transition-colors duration-300 ${
                             isOpen
                               ? "bg-[#172b3a] text-[#dfba77]"
-                              : "bg-[#172b3a]/[0.045] text-[#a77c35] group-hover:bg-[#172b3a]/[0.09]"
+                              : "bg-[#172b3a]/[0.045] text-[#a47d37] group-hover:bg-[#172b3a]/[0.09]"
                           }`}
                         >
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        {/* Question */}
+                        {/* QUESTION */}
                         <span
-                          className={`flex-1 font-serif text-sm font-semibold leading-5 transition-colors sm:text-[15px] ${
+                          className={`flex-1 text-[13px] font-semibold leading-5 transition-colors duration-300 sm:text-[14px] ${
                             isOpen
-                              ? "text-[#98702f]"
-                              : "text-[#172b3a] group-hover:text-[#98702f]"
+                              ? "text-[#a47d37]"
+                              : "text-[#172b3a] group-hover:text-[#a47d37]"
                           }`}
                         >
                           {faq.question}
                         </span>
 
-                        {/* Expand indicator */}
+                        {/* TOGGLE */}
                         <span
-                          aria-hidden="true"
-                          className={`relative flex h-7 w-7 shrink-0 items-center justify-center transition-all duration-300 ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center border transition-all duration-300 ${
                             isOpen
-                              ? "rotate-180 text-[#98702f]"
-                              : "text-[#172b3a]/60 group-hover:text-[#98702f]"
+                              ? "rotate-180 border-[#c99a45] bg-[#c99a45] text-[#172b3a]"
+                              : "border-[#172b3a]/10 text-[#172b3a]/55 group-hover:border-[#c99a45] group-hover:text-[#a47d37]"
                           }`}
                         >
-                          <svg
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            className="h-4 w-4"
-                          >
-                            <path
-                              d="M4.5 7.5 10 13l5.5-5.5"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="square"
-                              strokeLinejoin="miter"
-                            />
-                          </svg>
+                          <ChevronDown size={16} strokeWidth={1.7} />
                         </span>
+
                       </button>
                     </h3>
 
-                    {/* Answer */}
+                    {/* ANSWER */}
                     <div
                       id={answerId}
                       role="region"
@@ -190,41 +194,34 @@ export default function FAQSection() {
                       hidden={!isOpen}
                       className="pb-5 pl-12 pr-8"
                     >
-                      <div className="border-l-2 border-[#bd9143] pl-4">
-                        <p className="max-w-xl text-sm leading-6 text-[#172b3a]/70 sm:text-[13px]">
+                      <div className="max-w-xl border-l-2 border-[#c99a45] pl-4">
+
+                        <p className="text-[12px] leading-[1.8] text-[#172b3a]/65 sm:text-[13px]">
                           {faq.answer}
                         </p>
+
                       </div>
                     </div>
+
                   </article>
                 );
               })}
             </div>
 
-            {/* Bottom count */}
-            <div className="mt-4 flex items-center justify-between">
+            {/* BOTTOM DETAIL */}
+            <div className="mt-5 flex items-center justify-between">
+
               <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#172b3a]/40">
-                Makyn Construction
+                Makyn Construction Company Limited
               </span>
 
               <span className="text-[10px] tabular-nums text-[#172b3a]/45">
-                {String(openIndex === null ? 0 : openIndex + 1).padStart(
-                  2,
-                  "0"
-                )}{" "}
-                / 06
+                {String(openIndex === null ? 0 : openIndex + 1).padStart(2, "0")} / 06
               </span>
+
             </div>
+
           </div>
-        </div>
-
-        {/* Original bottom brand detail — intentionally hidden */}
-        <div className="hidden mt-7 flex items-center justify-between border-t border-[#172b3a]/10 pt-4">
-          <span className="text-[9px] font-bold tracking-[0.16em] text-[#172b3a]/45">
-            MAKYN CONSTRUCTION COMPANY LIMITED
-          </span>
-
-          <span className="h-1.5 w-1.5 bg-[#bd9143]" />
         </div>
       </div>
     </section>

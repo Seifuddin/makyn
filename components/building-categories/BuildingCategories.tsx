@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import BuildingCategoryCard from "./BuildingCategoryCard";
 import { buildingCategories } from "./buildingCategoriesData";
 
@@ -15,7 +17,14 @@ export default function BuildingCategories() {
     const desktop = window.matchMedia("(min-width: 1024px)");
 
     const updateVisibleCount = () => {
-      setVisibleCount(desktop.matches ? 3 : mobile.matches ? 2 : 1);
+      const count = desktop.matches ? 3 : mobile.matches ? 2 : 1;
+
+      setVisibleCount(count);
+      setActiveIndex(0);
+
+      if (sliderRef.current) {
+        sliderRef.current.scrollTo({ left: 0, behavior: "instant" });
+      }
     };
 
     updateVisibleCount();
@@ -29,7 +38,10 @@ export default function BuildingCategories() {
     };
   }, []);
 
-  const maxIndex = Math.max(0, buildingCategories.length - visibleCount);
+  const maxIndex = Math.max(
+    0,
+    buildingCategories.length - visibleCount
+  );
 
   const scrollTo = (index: number) => {
     const slider = sliderRef.current;
@@ -40,11 +52,8 @@ export default function BuildingCategories() {
 
     if (!card) return;
 
-    const sliderRect = slider.getBoundingClientRect();
-    const cardRect = card.getBoundingClientRect();
-
     slider.scrollTo({
-      left: slider.scrollLeft + cardRect.left - sliderRect.left,
+      left: card.offsetLeft - slider.offsetLeft,
       behavior: "smooth",
     });
 
@@ -61,12 +70,9 @@ export default function BuildingCategories() {
     let distance = Infinity;
 
     cards.forEach((card, index) => {
-      const cardLeft =
-        card.getBoundingClientRect().left -
-        slider.getBoundingClientRect().left +
-        slider.scrollLeft;
-
-      const currentDistance = Math.abs(cardLeft - slider.scrollLeft);
+      const currentDistance = Math.abs(
+        card.offsetLeft - slider.offsetLeft - slider.scrollLeft
+      );
 
       if (currentDistance < distance) {
         distance = currentDistance;
@@ -78,79 +84,106 @@ export default function BuildingCategories() {
   };
 
   const previous = () => {
-    scrollTo(activeIndex <= 0 ? maxIndex : activeIndex - visibleCount);
+    scrollTo(
+      activeIndex <= 0
+        ? maxIndex
+        : Math.max(0, activeIndex - visibleCount)
+    );
   };
 
   const next = () => {
-    scrollTo(activeIndex >= maxIndex ? 0 : activeIndex + visibleCount);
+    scrollTo(
+      activeIndex >= maxIndex
+        ? 0
+        : Math.min(maxIndex, activeIndex + visibleCount)
+    );
   };
 
   const pageStarts = Array.from(
-    { length: Math.ceil(buildingCategories.length / visibleCount) },
+    {
+      length: Math.ceil(buildingCategories.length / visibleCount),
+    },
     (_, index) => Math.min(index * visibleCount, maxIndex)
-  ).filter((value, index, array) => array.indexOf(value) === index);
+  ).filter(
+    (value, index, array) => array.indexOf(value) === index
+  );
 
   const currentPage = Math.max(
     0,
     pageStarts.findIndex(
       (start, index) =>
         activeIndex >= start &&
-        (index === pageStarts.length - 1 || activeIndex < pageStarts[index + 1])
+        (index === pageStarts.length - 1 ||
+          activeIndex < pageStarts[index + 1])
     )
   );
 
   return (
-    <section className="relative overflow-hidden bg-[#f7f5f0] px-4 py-9 sm:px-5 sm:py-11 lg:py-12">
-      <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[#bd9143]/[0.035] blur-3xl" />
+    <section
+      id="building-categories"
+      aria-labelledby="building-categories-heading"
+      className="relative overflow-hidden bg-[#f7f6f2] px-5 py-12 text-[#172b3a] sm:px-8 sm:py-14 lg:px-12 lg:py-16"
+    >
+      <div className="mx-auto max-w-7xl">
 
-      <div className="relative mx-auto max-w-7xl">
-        {/* Introduction */}
-        <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        {/* SECTION INTRODUCTION */}
+        <div className="mb-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+
           <div className="max-w-2xl">
+
             <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.23em] text-[#bd9143]">
-                OUR CONSTRUCTION EXPERTISE
+              <span className="h-px w-8 bg-[#c99a45]" />
+
+              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#a47d37]">
+                Our Construction Expertise
               </span>
             </div>
 
-            <h2 className="font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-[2.8rem]">
+            <h2
+              id="building-categories-heading"
+              className="text-3xl font-semibold leading-[1.1] tracking-[-0.045em] sm:text-4xl lg:text-[2.8rem]"
+            >
               Creating Spaces.
-              <br />
-              <span className="font-normal italic text-[#bd9143]">
+              <span className="block text-[#a47d37]">
                 Building Possibilities.
               </span>
             </h2>
+
           </div>
 
           <div className="max-w-md lg:pb-1">
-            <p className="text-[13px] leading-7 text-[#172b3a]/70 sm:text-sm">
+
+            <p className="text-[12px] leading-[1.8] text-[#172b3a]/65 sm:text-[13px]">
               From places we call home to spaces where businesses grow
               and communities thrive, we approach every project with
               a commitment to quality, functionality and lasting value.
             </p>
 
             <div className="mt-3 flex items-center gap-3">
-              <span className="h-px w-7 bg-[#bd9143]" />
-              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#172b3a]">
-                BUILT WITH PURPOSE
+              <span className="h-px w-7 bg-[#c99a45]" />
+
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#172b3a]/70">
+                Built With Purpose
               </span>
             </div>
+
           </div>
         </div>
 
-        {/* Category label */}
-        <div className="mb-3 flex items-center justify-between border-b border-[#172b3a]/15 pb-2.5">
-          <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#172b3a]/60">
-            BUILDING CATEGORIES
+        {/* CATEGORY HEADER */}
+        <div className="mb-4 flex items-center justify-between border-b border-[#172b3a]/15 pb-3">
+
+          <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#172b3a]/55">
+            Building Categories
           </span>
 
-          <span className="text-[10px] font-medium text-[#bd9143]">
-            {String(buildingCategories.length).padStart(2, "0")} PROJECT TYPES
+          <span className="text-[10px] font-semibold tabular-nums text-[#a47d37]">
+            {String(buildingCategories.length).padStart(2, "0")} Project Types
           </span>
+
         </div>
 
-        {/* Carousel */}
+        {/* CATEGORY CAROUSEL */}
         <div
           ref={sliderRef}
           onScroll={updateActiveIndex}
@@ -174,29 +207,35 @@ export default function BuildingCategories() {
           ))}
         </div>
 
-        {/* Navigation */}
+        {/* CAROUSEL NAVIGATION */}
         {buildingCategories.length > visibleCount && (
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
+          <div className="mt-5 flex items-center justify-between gap-3">
+
+            <div className="flex items-center gap-2">
               {pageStarts.map((pageStart, index) => (
                 <button
                   key={pageStart}
                   type="button"
                   onClick={() => scrollTo(pageStart)}
                   aria-label={`Go to category group ${index + 1}`}
-                  aria-current={currentPage === index ? "true" : undefined}
+                  aria-current={
+                    currentPage === index ? "true" : undefined
+                  }
                   className={`h-[3px] transition-all duration-300 ${
                     currentPage === index
-                      ? "w-8 bg-[#bd9143]"
-                      : "w-4 bg-[#172b3a]/20 hover:bg-[#bd9143]/60"
+                      ? "w-9 bg-[#c99a45]"
+                      : "w-4 bg-[#172b3a]/20 hover:bg-[#c99a45]/60"
                   }`}
                 />
               ))}
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="mr-1 text-[10px] tabular-nums text-[#172b3a]/45">
-                {String(Math.min(activeIndex + 1, buildingCategories.length)).padStart(2, "0")}
+
+              <span className="mr-2 text-[10px] tabular-nums text-[#172b3a]/45">
+                {String(
+                  Math.min(activeIndex + 1, buildingCategories.length)
+                ).padStart(2, "0")}
                 {" / "}
                 {String(buildingCategories.length).padStart(2, "0")}
               </span>
@@ -205,54 +244,64 @@ export default function BuildingCategories() {
                 type="button"
                 onClick={previous}
                 aria-label="Previous categories"
-                className="flex h-9 w-9 items-center justify-center border border-[#172b3a]/15 text-[#172b3a] transition-colors hover:bg-[#172b3a] hover:text-white"
+                className="flex h-9 w-9 items-center justify-center border border-[#172b3a]/15 text-[#172b3a] transition-colors duration-300 hover:border-[#172b3a] hover:bg-[#172b3a] hover:text-white"
               >
-                ←
+                <ArrowLeft size={15} />
               </button>
 
               <button
                 type="button"
                 onClick={next}
                 aria-label="Next categories"
-                className="flex h-9 w-9 items-center justify-center border border-[#172b3a] bg-[#172b3a] text-white transition-colors hover:border-[#bd9143] hover:bg-[#bd9143] hover:text-[#172b3a]"
+                className="flex h-9 w-9 items-center justify-center border border-[#172b3a] bg-[#172b3a] text-white transition-colors duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-[#172b3a]"
               >
-                →
+                <ArrowRight size={15} />
               </button>
+
             </div>
           </div>
         )}
 
-        {/* Compact CTA */}
-        <div className="relative mt-6 hidden overflow-hidden bg-[#172b3a] px-6 py-6 sm:px-8 lg:px-10">
-          <div className="absolute -right-12 -top-20 h-52 w-52 rounded-full border border-[#d5b16b]/15" />
+        {/* PROJECT CTA */}
+        <div className="relative rounded mt-7 overflow-hidden bg-[#172b3a] px-5 py-6 sm:px-7 lg:px-9">
 
-          <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          {/* Architectural accent */}
+          <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border border-[#dfba77]/15" />
+
+          <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
             <div className="max-w-xl">
-              <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.23em] text-[#d5b16b]">
-                YOUR NEXT PROJECT STARTS HERE
+
+              <span className="mb-2 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#dfba77]">
+                Your Next Project Starts Here
               </span>
 
-              <h3 className="text-2xl font-medium leading-tight text-white sm:text-3xl">
+              <h3 className="text-xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-2xl">
                 Have a building project in mind?
               </h3>
 
-              <p className="mt-2 text-xs leading-6 text-white/65">
+              <p className="mt-2 text-[12px] leading-6 text-white/65">
                 Let's discuss your vision and bring your construction
                 project to life.
               </p>
+
             </div>
 
-            <a
+            <Link
               href="/contact"
-              className="group inline-flex w-fit shrink-0 items-center gap-4 border border-[#bd9143] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#bd9143]"
+              className="group inline-flex w-fit shrink-0 items-center justify-center gap-4 border border-[#c99a45] px-5 py-3 text-[9px] font-bold uppercase tracking-[0.13em] text[#172b3a] rounded-full transition-all duration-300 hover: bg-[#c99a45] text-[#172b3a]"
             >
               Discuss Your Project
-              <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </a>
+
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+
           </div>
         </div>
+
       </div>
     </section>
   );

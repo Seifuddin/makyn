@@ -339,7 +339,7 @@ export default function CategoryPageTemplate({
 
                 <div className="my-3 h-px w-9 bg-[#BD9143]" />
 
-                <h3 className="font-serif text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-white">
                   {step.title}
                 </h3>
 
@@ -364,7 +364,7 @@ export default function CategoryPageTemplate({
                 </span>
               </div>
 
-              <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                 Other Building Categories
               </h2>
             </div>
@@ -390,7 +390,7 @@ export default function CategoryPageTemplate({
                     {item.number}
                   </span>
 
-                  <span className="truncate font-serif text-sm font-semibold text-[#172B3A] transition-colors group-hover:text-[#98702F]">
+                  <span className="truncate text-sm font-semibold text-[#172B3A] transition-colors group-hover:text-[#98702F]">
                     {item.shortTitle}
                   </span>
                 </div>
@@ -416,7 +416,7 @@ export default function CategoryPageTemplate({
                 LET'S BUILD SOMETHING MEANINGFUL
               </span>
 
-              <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
                 Have a project in mind?
               </h2>
 

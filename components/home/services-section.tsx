@@ -405,7 +405,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Section footer */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-[#172b3a]/10 pt-6 sm:flex-row">
+        <div className="hidden mt-12 flex flex-col items-center justify-between gap-5 border-t border-[#172b3a]/10 pt-6 sm:flex-row">
           <div className="flex items-center gap-3">
             <span className="h-[2px] w-7 bg-[#c99a45]" />
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#172b3a]/55">

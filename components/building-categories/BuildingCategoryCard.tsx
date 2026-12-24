@@ -56,7 +56,7 @@ export default function BuildingCategoryCard({
         </div>
 
         {/* Category Title */}
-        <h3 className="mb-1 line-clamp-2 font-serif text-[15px] leading-tight font-semibold text-white sm:text-lg">
+        <h3 className="mb-1 line-clamp-2 text-[15px] leading-tight font-semibold text-white sm:text-lg">
           {title}
         </h3>
 

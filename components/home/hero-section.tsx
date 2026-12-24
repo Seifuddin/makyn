@@ -49,7 +49,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 -z-10 bg-black/20" />
 
       {/* Main content */}
-      <div className="relative mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 md:py-24 lg:px-12">
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-20">
 
         <div className="max-w-3xl">
 
@@ -86,7 +86,7 @@ export default function HeroSection() {
 
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-3 rounded-md bg-[#bd9143] px-7 py-3.5 text-sm font-bold text-[#101f2b] transition-colors duration-300 hover:bg-[#dfba77]"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#bd9143] px-7 py-3.5 text-sm font-bold text-[#101f2b] transition-colors duration-300 hover:bg-[#dfba77]"
             >
               Start a Project
 
@@ -95,7 +95,7 @@ export default function HeroSection() {
 
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-3 rounded-md border border-white/50 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15"
+              className="inline-flex items-center justify-center gap-3 rounded-full border border-white/50 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15"
             >
               Explore Projects
 

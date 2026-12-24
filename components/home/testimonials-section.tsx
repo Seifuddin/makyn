@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const testimonials = [
   {
@@ -59,6 +60,7 @@ export default function TestimonialsSection() {
 
     const updateVisibleCount = () => {
       const count = desktop.matches ? 3 : tablet.matches ? 2 : 1;
+
       setVisibleCount(count);
       setActiveIndex(0);
     };
@@ -76,9 +78,8 @@ export default function TestimonialsSection() {
 
   const pageStarts = Array.from(
     {
-      length: Math.ceil(
-        (testimonials.length - visibleCount) / visibleCount
-      ) + 1,
+      length:
+        Math.ceil((testimonials.length - visibleCount) / visibleCount) + 1,
     },
     (_, index) =>
       Math.min(
@@ -87,10 +88,7 @@ export default function TestimonialsSection() {
       )
   ).filter((value, index, array) => array.indexOf(value) === index);
 
-  const currentPage = Math.max(
-    0,
-    pageStarts.indexOf(activeIndex)
-  );
+  const currentPage = Math.max(0, pageStarts.indexOf(activeIndex));
 
   const previous = () => {
     setActiveIndex(
@@ -114,38 +112,42 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden bg-[#f7f5f0] px-5 py-8 text-[#172b3a] sm:px-8 sm:py-10 lg:px-12 lg:py-11"
+      className="overflow-hidden bg-[#f7f6f2] px-5 py-12 text-[#172b3a] sm:px-8 sm:py-14 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Heading */}
-        <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+
+        {/* SECTION HEADING */}
+        <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+
           <div>
-            <div className="mb-2 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.23em] text-[#98702f]">
-                Voices of our clients
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#c99a45]" />
+
+              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#a47d37]">
+                Client Experiences
               </span>
             </div>
 
             <h2
               id="testimonials-heading"
-              className="font-serif text-[32px] leading-[1.08] tracking-[-0.04em] sm:text-[40px] lg:text-[46px]"
+              className="max-w-2xl text-[30px] font-semibold leading-[1.12] tracking-[-0.045em] sm:text-[38px] lg:text-[44px]"
             >
-              The experience
-              <span className="ml-2 font-normal italic text-[#b28743]">
-                behind the work.
-              </span>
+              The people behind
+              <span className="text-[#a47d37]"> every project.</span>
             </h2>
           </div>
 
-          <p className="max-w-[330px] text-[12px] leading-[1.7] text-[#172b3a]/60">
-            Every project is a collaboration. Discover the experiences
-            and relationships that shape the work we do.
+          <p className="max-w-[330px] text-[12px] leading-[1.8] text-[#172b3a]/60">
+            Every project is built on collaboration, trust and attention
+            to detail. Here's what our clients have to say about their
+            experience.
           </p>
+
         </div>
 
-        {/* Responsive testimonial slider */}
+        {/* TESTIMONIAL SLIDER */}
         <div className="overflow-hidden">
+
           <div
             className="flex items-stretch gap-3 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
@@ -156,28 +158,38 @@ export default function TestimonialsSection() {
               <article
                 key={testimonial.number}
                 style={{ flex: `0 0 ${cardWidth}` }}
-                className="flex min-w-0 flex-col border border-[#172b3a]/10 bg-white p-4 shadow-[0_8px_28px_rgba(23,43,58,0.035)] sm:p-4"
+                className="flex min-w-0 flex-col border border-[#172b3a]/10 bg-white p-4 transition-colors duration-300 hover:border-[#c99a45]/60 sm:p-5"
               >
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#98702f]">
+
+                {/* CARD TOP */}
+                <div className="mb-5 flex items-center justify-between gap-2">
+
+                  <span className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#a47d37]">
                     {testimonial.project}
                   </span>
 
-                  <span className="shrink-0 font-serif text-xs tabular-nums text-[#172b3a]/35">
+                  <span className="text-[10px] font-semibold tabular-nums text-[#172b3a]/30">
                     {testimonial.number}
+                  </span>
+
+                </div>
+
+                {/* QUOTE */}
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="h-px w-6 bg-[#c99a45]" />
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-[#172b3a]/35">
+                    Client Feedback
                   </span>
                 </div>
 
-                <div className="mb-2 font-serif text-[36px] leading-[0.7] text-[#bd9143]/65">
-                  “
-                </div>
-
-                <blockquote className="flex-1 font-serif text-[15px] leading-[1.55] tracking-[-0.015em] text-[#172b3a]">
-                  {testimonial.quote}
+                <blockquote className="flex-1 text-[13px] font-medium leading-[1.8] tracking-[-0.01em] text-[#172b3a] sm:text-[14px]">
+                  "{testimonial.quote}"
                 </blockquote>
 
-                <div className="mt-4 flex items-center gap-3 border-t border-[#172b3a]/10 pt-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#bd9143]/40 bg-[#f7f5f0] font-serif text-sm italic text-[#98702f]">
+                {/* CLIENT DETAILS */}
+                <div className="mt-5 flex items-center gap-3 border-t border-[#172b3a]/10 pt-4">
+
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#172b3a] text-sm font-semibold text-[#dfba77]">
                     {testimonial.name.charAt(0)}
                   </div>
 
@@ -185,18 +197,23 @@ export default function TestimonialsSection() {
                     <p className="truncate text-[11px] font-semibold text-[#172b3a]">
                       {testimonial.name}
                     </p>
-                    <p className="mt-0.5 text-[8px] uppercase tracking-[0.12em] text-[#172b3a]/45">
-                      Project client
+
+                    <p className="mt-0.5 text-[9px] uppercase tracking-[0.1em] text-[#172b3a]/45">
+                      Makyn Client
                     </p>
                   </div>
+
                 </div>
+
               </article>
             ))}
           </div>
+
         </div>
 
-        {/* Slider navigation */}
-        <div className="mt-4 flex items-center justify-between gap-3">
+        {/* SLIDER NAVIGATION */}
+        <div className="mt-5 flex items-center justify-between gap-3">
+
           <div className="flex items-center gap-2">
             {pageStarts.map((pageStart, index) => (
               <button
@@ -204,18 +221,21 @@ export default function TestimonialsSection() {
                 type="button"
                 onClick={() => setActiveIndex(pageStart)}
                 aria-label={`Go to testimonial group ${index + 1}`}
-                aria-current={activeIndex === pageStart ? "true" : undefined}
+                aria-current={
+                  activeIndex === pageStart ? "true" : undefined
+                }
                 className={`h-[3px] transition-all duration-300 ${
                   activeIndex === pageStart
-                    ? "w-9 bg-[#bd9143]"
-                    : "w-4 bg-[#172b3a]/20 hover:bg-[#bd9143]/60"
+                    ? "w-9 bg-[#c99a45]"
+                    : "w-4 bg-[#172b3a]/20 hover:bg-[#c99a45]/60"
                 }`}
               />
             ))}
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="mr-1 text-[10px] tabular-nums text-[#172b3a]/45">
+
+            <span className="mr-2 text-[10px] tabular-nums text-[#172b3a]/45">
               {String(activeIndex + 1).padStart(2, "0")} –{" "}
               {String(
                 Math.min(activeIndex + visibleCount, testimonials.length)
@@ -227,38 +247,44 @@ export default function TestimonialsSection() {
               type="button"
               onClick={previous}
               aria-label="Previous testimonials"
-              className="flex h-9 w-9 items-center justify-center border border-[#172b3a]/15 text-[#172b3a] transition-colors hover:border-[#172b3a] hover:bg-[#172b3a] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center border border-[#172b3a]/15 text-[#172b3a] transition-colors duration-300 hover:border-[#172b3a] hover:bg-[#172b3a] hover:text-white"
             >
-              ←
+              <ArrowLeft size={15} />
             </button>
 
             <button
               type="button"
               onClick={next}
               aria-label="Next testimonials"
-              className="flex h-9 w-9 items-center justify-center border border-[#172b3a] bg-[#172b3a] text-white transition-colors hover:border-[#bd9143] hover:bg-[#bd9143] hover:text-[#172b3a]"
+              className="flex h-9 w-9 items-center justify-center border border-[#172b3a] bg-[#172b3a] text-white transition-colors duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-[#172b3a]"
             >
-              →
+              <ArrowRight size={15} />
             </button>
+
           </div>
         </div>
 
-        {/* Closing detail */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#172b3a]/10 pt-4">
-          <p className="font-serif text-sm italic text-[#172b3a]/65">
-            Good work leaves a lasting impression.
+        {/* CLOSING DETAIL */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#172b3a]/10 pt-4">
+
+          <p className="text-[12px] font-medium text-[#172b3a]/60">
+            Quality workmanship. Relationships built on trust.
           </p>
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#98702f] transition-colors hover:text-[#172b3a]"
+            className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#a47d37] transition-colors duration-300 hover:text-[#172b3a]"
           >
             Start a conversation
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              ↗
-            </span>
+
+            <ArrowUpRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
           </Link>
+
         </div>
+
       </div>
     </section>
   );
