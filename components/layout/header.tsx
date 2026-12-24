@@ -72,7 +72,7 @@ export default function Header() {
             />
           </div>
 
-          <div className="flex flex-col justify-center">
+          <div className="flex hidden flex-col justify-center">
             <span className="text-[17px] font-bold leading-none tracking-[0.13em] text-white sm:text-[19px]">
               MAKYN
             </span>
