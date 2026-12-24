@@ -21,24 +21,60 @@ const siteUrl = "https://www.makynconstruction.co.ke";
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
+
   "@id": `${siteUrl}/#business`,
+
   name: "Makyn Construction Company Limited",
+  legalName: "Makyn Construction Company Limited",
+  alternateName: "Makyn Construction",
+
   url: siteUrl,
+
   description:
-    "Makyn Construction Company Limited is a construction company in Kenya providing building construction, renovations, masonry, carpentry, roofing, ceiling installation, painting and finishing services.",
+    "Makyn Construction Company Limited is a construction company in Kenya providing residential and commercial building construction, renovations, masonry, carpentry, roofing, ceiling installation, painting and finishing services.",
+
+  telephone: "+254798620983",
+  email: "makyn630@gmail.com",
+
+  logo: `${siteUrl}/images/logo.png`,
   image: `${siteUrl}/images/projects/arcit.jpeg`,
+
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nairobi",
+    addressCountry: "KE",
+  },
+
   areaServed: {
     "@type": "Country",
     name: "Kenya",
   },
+
+  sameAs: [
+    "https://www.facebook.com/hassankombeali",
+    "https://www.instagram.com/maktafkinyua?utm_source=qr&bqrl=MWNoZHkzd3Y3N3g3Yg==",
+  ],
+
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+254798620983",
+    email: "makyn630@gmail.com",
+    contactType: "customer service",
+    areaServed: "KE",
+    availableLanguage: ["English", "Swahili"],
+  },
+
   knowsAbout: [
     "Building construction",
     "Residential construction",
     "Commercial construction",
     "Renovations and remodelling",
-    "Masonry and carpentry",
-    "Roofing and ceiling installation",
-    "Painting and finishing",
+    "Masonry",
+    "Carpentry",
+    "Roofing",
+    "Ceiling installation",
+    "Painting",
+    "Finishing",
   ],
 };
 
@@ -62,6 +98,7 @@ export const metadata: Metadata = {
 
   keywords: [
     "Makyn Construction Company Limited",
+    "Makyn Construction",
     "construction company in Kenya",
     "building contractors in Kenya",
     "construction company in Nairobi",
@@ -82,16 +119,20 @@ export const metadata: Metadata = {
   ],
 
   creator: "Makyn Construction Company Limited",
+  publisher: "Makyn Construction Company Limited",
 
   openGraph: {
     title:
       "Makyn Construction Company Limited | Your Trusted Construction Partner",
+
     description:
       "Building with purpose, quality and commitment. Discover professional construction, renovation and finishing services from Makyn Construction Company Limited in Kenya.",
+
     url: siteUrl,
     siteName: "Makyn Construction Company Limited",
     locale: "en_KE",
     type: "website",
+
     images: [
       {
         url: "/images/projects/arcit.jpeg",
@@ -113,6 +154,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
