@@ -1,38 +1,39 @@
+
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { getHomepageArticles } from "@/lib/blog";
 
 export default function HomepageArticles() {
   const articles = getHomepageArticles(3);
-  const [lead, ...rest] = articles;
 
-  if (!lead) return null;
+  if (!articles.length) return null;
 
   return (
     <section
       aria-labelledby="journal-heading"
-      className="relative overflow-hidden bg-[#f7f5f0] px-5 py-20 text-[#172b3a] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="bg-[#f7f6f2] px-5 py-14 text-[#172b3a] sm:px-8 sm:py-16 lg:px-12 lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
+        <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-11 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="font-serif text-2xl leading-none text-[#bd9143] sm:text-3xl">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="text-xl font-semibold leading-none text-[#c99a45]">
                 05
               </span>
-              <span className="h-px w-8 bg-[#bd9143]" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#172b3a]/65">
+              <span className="h-px w-7 bg-[#c99a45]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#172b3a]/60">
                 The Journal
               </p>
             </div>
 
             <h2
               id="journal-heading"
-              className="max-w-xl font-serif text-[clamp(2rem,4.5vw,3rem)] leading-[1.05] font-semibold tracking-[-0.03em] [text-wrap:balance]"
+              className="max-w-xl text-[clamp(1.8rem,4vw,2.7rem)] leading-[1.1] font-semibold tracking-[-0.035em]"
             >
               Notes from the{" "}
-              <span className="font-normal italic text-[#a47d37]">
+              <span className="text-[#a47d37]">
                 building site.
               </span>
             </h2>
@@ -40,98 +41,69 @@ export default function HomepageArticles() {
 
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-3 border-b border-[#bd9143] pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#172b3a] transition-colors hover:text-[#a47d37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bd9143] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f5f0]"
+            className="group inline-flex w-fit items-center gap-2 border-b border-[#c99a45] pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-[#a47d37]"
           >
             View all articles
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-            >
-              ↗
-            </span>
+            <ArrowUpRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
 
-        {/* Lead article + two supporting articles */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Lead — cols 1-7 */}
-          <article className="group lg:col-span-7">
-            <Link href={`/blog/${lead.slug}`} className="block">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e3d9]">
-                <Image
-                  src={lead.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 58vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-                <span className="absolute top-4 left-4 bg-[#172b3a] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d5b16b]">
-                  {lead.category}
-                </span>
-              </div>
+        {/* Article Cards */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <article
+              key={article.slug}
+              className="group rounded flex h-full flex-col overflow-hidden border border-[#172b3a]/10 bg-white transition-shadow duration-300 hover:shadow-lg hover:shadow-[#172b3a]/[0.07]"
+            >
+              <Link
+                href={`/blog/${article.slug}`}
+                className="flex h-full flex-col"
+              >
+                {/* Image */}
+                <div className="relative aspect-[20/10] overflow-hidden bg-[#e8e3d9]">
+                  <Image
+                    src={article.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
 
-              <div className="mt-5">
-                <div className="mb-3 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#172b3a]/55">
-                  <span>{lead.date}</span>
-                  <span className="h-px w-6 bg-[#bd9143]" />
-                  <span>{lead.readTime}</span>
+                  <span className="absolute left-4 top-4 bg-[#172b3a] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#dfba77]">
+                    {article.category}
+                  </span>
                 </div>
 
-                <h3 className="max-w-xl font-serif text-2xl leading-[1.15] font-semibold tracking-[-0.02em] [text-wrap:balance] sm:text-3xl">
-                  {lead.title}
-                </h3>
-
-                <p className="mt-3 max-w-lg text-[15px] leading-7 text-[#172b3a]/70 [text-wrap:pretty]">
-                  {lead.description}
-                </p>
-
-                <span className="mt-5 inline-flex items-center gap-3 border-b border-[#bd9143] pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#172b3a] transition-colors group-hover:text-[#a47d37]">
-                  Read article
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                  >
-                    ↗
-                  </span>
-                </span>
-              </div>
-            </Link>
-          </article>
-
-          {/* Supporting — cols 9-12, stacked */}
-          <div className="flex flex-col gap-8 lg:col-span-5 lg:col-start-8">
-            {rest.map((article) => (
-              <article key={article.slug} className="group">
-                <Link href={`/blog/${article.slug}`} className="block">
-                  <div className="flex gap-4">
-                    <div className="relative aspect-square w-24 shrink-0 overflow-hidden bg-[#e8e3d9] sm:w-28">
-                      <Image
-                        src={article.image}
-                        alt=""
-                        fill
-                        sizes="112px"
-                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a47d37]">
-                        {article.category}
-                      </p>
-
-                      <h3 className="mt-1.5 font-serif text-lg leading-[1.2] font-semibold tracking-[-0.01em] [text-wrap:balance]">
-                        {article.title}
-                      </h3>
-
-                      <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#172b3a]/55">
-                        {article.readTime}
-                      </p>
-                    </div>
+                {/* Content */}
+                <div className="flex flex-1 flex-col p-3">
+                  <div className="mb-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.15em] text-[#172b3a]/55">
+                    <span>{article.date}</span>
+                    <span className="h-px w-5 bg-[#c99a45]" />
+                    <span>{article.readTime}</span>
                   </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+
+                  <h3 className="text-lg leading-[1.25] font-semibold tracking-[-0.025em] transition-colors group-hover:text-[#a47d37] sm:text-xl">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-[#172b3a]/70">
+                    {article.description}
+                  </p>
+
+                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#172b3a] transition-colors group-hover:text-[#a47d37]">
+                    Read article
+                    <ArrowUpRight
+                      size={14}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -30,9 +30,8 @@ export default function Home() {
       <ServicesSection />
       <WhyChooseUs />
       <CTASection />
-      <FAQSection />
       <BuildingCategories />
-      <TestimonialsSection />
+      <FAQSection />
       <HomepageArticles />
     </main>
   );

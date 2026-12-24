@@ -45,7 +45,7 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-hidden bg-[#f7f6f2] px-5 py-14 text-[#172b3a] sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#f7f6f2] px-5 py-2 text-[#172b3a] sm:py-16lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
 

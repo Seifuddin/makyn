@@ -263,7 +263,7 @@ export default function BuildingCategories() {
         )}
 
         {/* PROJECT CTA */}
-        <div className="relative rounded mt-7 overflow-hidden bg-[#172b3a] px-5 py-6 sm:px-7 lg:px-9">
+        <div className="hidden relative rounded mt-7 overflow-hidden bg-[#172b3a] px-5 py-6 sm:px-7 lg:px-9">
 
           {/* Architectural accent */}
           <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border border-[#dfba77]/15" />
