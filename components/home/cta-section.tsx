@@ -14,7 +14,7 @@ export default function CTASection() {
           Together, We Build Better.
         </h3>
 
-        <p className="mb-5 text-sm text-white/70">
+        <p className="mb-5 mt-3 text-sm text-white/70">
           Every great project begins with a vision. Let Makyn Construction
           bring yours to life through quality workmanship, reliable service
           and lasting construction solutions.
