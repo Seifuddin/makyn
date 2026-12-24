@@ -76,7 +76,7 @@ export default function IntroSection() {
           {/* IMAGE */}
           <div className="min-w-0">
 
-            <div className="group relative aspect-[5/3] overflow-hidden rounded-xl bg-[#e5e0d7]">
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#e5e0d7]">
 
               <Image
                 src="/images/Makynco/IMG-20261113-WA0010.jpg"

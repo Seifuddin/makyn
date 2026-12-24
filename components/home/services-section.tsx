@@ -114,7 +114,7 @@ function ServiceCard({
 
   return (
     <article className="group relative h-full">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+      <div className="relative flex h-full flex-col overflow-hidden rounded border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
 
         {/* Service image */}
         <div className="relative h-52 w-full overflow-hidden bg-[#172b3a]">
@@ -197,7 +197,7 @@ function ServiceCard({
             <button
               type="button"
               onClick={() => onViewDetails(service)}
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md bg-[#172b3a] px-3 py-2.5 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#a47d37]"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded bg-[#172b3a] px-3 py-2.5 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#a47d37]"
             >
               View Details
               <ExternalLink size={13} />
@@ -205,7 +205,7 @@ function ServiceCard({
 
             <Link
               href="/contact"
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md border border-[#c99a45]/60 bg-white px-3 py-2.5 text-[10px] font-semibold text-[#172b3a] transition-all duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-white"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded border border-[#c99a45]/60 bg-white px-3 py-2.5 text-[10px] font-semibold text-[#172b3a] transition-all duration-300 hover:border-[#c99a45] hover:bg-[#c99a45] hover:text-white"
             >
               Enquire
               <ArrowRight size={13} />
